@@ -1,0 +1,323 @@
+{
+  "titulo": "Consulta Preventiva con el Dr. Escudo",
+  "subtitulo": "Responde estas 10 situaciones cotidianas. El Dr. Escudo conversará contigo durante la consulta y te dará tu orientación al final.",
+  "rutaImagenDoctor": "./assets/img/personajes/medico_",
+  "extensionImagen": "png",
+  "bienvenidaConsulta": [
+    { "habla": "medico", "emocion": "neutral", "texto": "¡Bienvenido/a a mi consultorio! Soy el Dr. Escudo y hoy haremos juntos un breve chequeo informativo sobre el VPH." },
+    { "habla": "medico", "emocion": "neutral", "texto": "No es un examen con notas buenas o malas: elige con sinceridad lo que hoy piensas o harías en cada situación y al final conversamos." }
+  ],
+  "preguntas": [
+    {
+      "id": 1,
+      "enunciado": "Cuando escuchas hablar del Virus del Papiloma Humano (VPH), ¿cuál crees que es su relación con la salud a largo plazo?",
+      "opciones": [
+        {
+          "texto": "Es un virus muy común y algunos tipos de alto riesgo pueden relacionarse con varios tipos de cáncer si la infección persiste.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Veo que tienes presente la diferencia entre lo frecuente que es el virus y su impacto a largo plazo. Sigamos con la segunda pregunta." }
+        },
+        {
+          "texto": "Sé que es un virus frecuente, pero no tengo claro si realmente se relaciona con el cáncer.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Es una duda muy habitual: muchas personas saben que el virus existe, pero no siempre tienen claro ese vínculo. Tomo nota." }
+        },
+        {
+          "texto": "Creo que es una infección rara que solo afecta a personas con conductas de riesgo.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Hmm, interesante percepción. Más adelante revisaremos juntos qué tan común es realmente este virus en la población." }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "enunciado": "Sobre la edad de vacunación (entre los 9 y 17 años), ¿qué opinas de aplicar la vacuna antes de la adolescencia tardía?",
+      "opciones": [
+        {
+          "texto": "Es el momento ideal porque el sistema inmunitario responde mejor y protege antes de cualquier posible exposición.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Exactamente ese es el enfoque preventivo en inmunización temprana. Avancemos a la tercera situación." }
+        },
+        {
+          "texto": "Me parece bien, aunque a veces pienso que sería mejor esperar a que sea mayor de edad para que decida.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Entiendo esa cautela como madre, padre o tutor; muchas familias se hacen esa misma pregunta sobre el momento oportuno." }
+        },
+        {
+          "texto": "Pienso que vacunar tan jóvenes es innecesario o puede adelantar el inicio de la vida sexual.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Vaya, ese temor aparece con frecuencia en las consultas. Lo tendré muy presente para explicártelo con calma al final." }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "enunciado": "¿Quiénes deberían recibir la vacuna contra el VPH según la evidencia actual en salud pública?",
+      "opciones": [
+        {
+          "texto": "Tanto niñas como niños, porque ambos pueden contraer el virus, transmitirlo y desarrollar enfermedades asociadas.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Muy bien, tienes en cuenta la protección integral de toda la población joven. Pasemos a la siguiente." }
+        },
+        {
+          "texto": "Principalmente las niñas; en los niños no estoy seguro/a de si realmente hace falta.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Tiene sentido tu duda, porque durante años las campañas se centraron solo en niñas. Lo repasaremos en un momento." }
+        },
+        {
+          "texto": "Exclusivamente las mujeres, ya que el VPH no afecta a los hombres.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Hmm, esa idea quedó muy arraigada desde hace tiempo. Al terminar la consulta aclararemos cómo afecta también a los varones." }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "enunciado": "Si en un grupo de mensajes familiares comparten una cadena afirmando que la vacuna causa infertilidad, ¿cómo reaccionas?",
+      "opciones": [
+        {
+          "texto": "Desconfío del rumor y verifico en fuentes oficiales como OMS, OPS o el Ministerio de Salud, que han descartado esa relación.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Excelente filtro crítico frente a las cadenas virales. Vamos a la mitad de la consulta." }
+        },
+        {
+          "texto": "Me genera algo de duda y prefiero esperar antes de tomar una decisión hasta preguntar a alguien.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Es comprensible detenerse a pensar cuando un mensaje suena alarmante, sobre todo si viene de alguien cercano." }
+        },
+        {
+          "texto": "Lo doy por cierto y evito la vacuna por precaución.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Esos rumores en redes generan mucha angustia innecesaria. Te mostraré al final qué dicen los estudios de seguimiento." }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "enunciado": "Si tu hijo o hija te hace una pregunta directa sobre qué es el VPH o para qué sirve esta vacuna, ¿cómo lo manejas?",
+      "opciones": [
+        {
+          "texto": "Escucho con calma, respondo con lenguaje claro acorde a su edad sin juzgar y buscamos juntos información confiable si hay dudas.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Esa apertura en casa vale oro para generar confianza. Continuemos con la pregunta 6." }
+        },
+        {
+          "texto": "Le digo que es importante vacunarse, pero evito entrar en detalles porque me da algo de pena el tema.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Gracias por tu franqueza; hablar de estos temas en familia a veces da pudor al principio." }
+        },
+        {
+          "texto": "Cambio de tema o le digo que aún no tiene edad para hablar de esas cosas.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Anotado. Cuando evitamos responder en casa, muchas veces buscan respuestas en fuentes poco confiables." }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "enunciado": "¿Qué alcance tiene exactamente la vacuna contra el VPH?",
+      "opciones": [
+        {
+          "texto": "Es preventiva: protege frente a nuevas infecciones por los tipos de VPH incluidos, pero no cura infecciones previas.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Tienes muy clara la diferencia entre prevención y tratamiento. Sigamos adelante." }
+        },
+        {
+          "texto": "Protege contra el VPH, aunque no tengo claro si también sirve como tratamiento si ya existe el virus.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Buena observación; es un matiz técnico importante que conviene tener siempre claro." }
+        },
+        {
+          "texto": "Cura cualquier infección por VPH y protege contra todas las infecciones de transmisión sexual.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Hmm, interesante. Es importante no atribuirle a la vacuna efectos que no tiene para no bajar la guardia." }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "enunciado": "Respecto a los efectos secundarios tras la aplicación de la vacuna contra el VPH:",
+      "opciones": [
+        {
+          "texto": "Suelen ser leves y pasajeros (como dolor en el brazo o cansancio leve), y la vacuna cuenta con décadas de seguimiento de seguridad.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Así es, coinciden los reportes de farmacovigilancia internacional. Ya solo nos quedan tres preguntas." }
+        },
+        {
+          "texto": "Sé que la aprueban las entidades de salud, pero me preocupa que pueda tener reacciones fuertes.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Es natural preocuparse por cómo reaccionará el cuerpo de nuestros hijos ante cualquier vacuna." }
+        },
+        {
+          "texto": "Creo que es una vacuna experimental sin suficientes pruebas de seguridad.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Entiendo tu inquietud, aunque esta vacuna lleva más de 15 años aplicándose y vigilándose en millones de dosis." }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "enunciado": "¿Cómo influye la vacunación en la necesidad de controles médicos futuros (como tamizajes en la adultez)?",
+      "opciones": [
+        {
+          "texto": "La vacuna reduce mucho el riesgo, pero en la vida adulta siguen siendo necesarios los controles preventivos periódicos.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Perfecto: prevención primaria con vacuna y controles periódicos van de la mano. Pasemos a la novena." }
+        },
+        {
+          "texto": "Supongo que ayuda bastante, aunque no sé si después se siguen necesitando chequeos.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Tomo nota; saber que ambos cuidados se complementan evita descuidos en el futuro." }
+        },
+        {
+          "texto": "Con la vacuna ya nunca más se necesitan revisiones médicas relacionadas.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Ojo con ese dato: ninguna vacuna reemplaza los chequeos preventivos de rutina en la adultez." }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "enunciado": "Si tu hijo o hija siente miedo o nervios antes de acudir al punto de vacunación:",
+      "opciones": [
+        {
+          "texto": "Valido sus nervios como algo normal, le explico paso a paso qué ocurrirá y le animo a hacer preguntas al personal de enfermería.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "Un acompañamiento empático hace toda la diferencia en la experiencia de salud de un joven. ¡Última pregunta!" }
+        },
+        {
+          "texto": "Le pido que aguante un momento sin hacer preguntas para salir rápido del centro de salud.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "A veces las prisas del día llevan a eso, aunque darles voz en consulta ayuda a perder el miedo." }
+        },
+        {
+          "texto": "Posponemos indefinidamente la cita para evitarle el mal rato.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Comprendo que no quieras verlo nervioso, pero postergar suele aumentar la ansiedad en lugar de aliviarla." }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "enunciado": "¿Dónde prefieres consultar el esquema vigente y los puntos gratuitos del Programa Ampliado de Inmunizaciones (PAI)?",
+      "opciones": [
+        {
+          "texto": "En los canales oficiales del Ministerio de Salud, Secretaría de Salud o directamente con el equipo de enfermería de mi IPS.",
+          "puntos": 2,
+          "reaccion": { "emocion": "neutral", "texto": "¡Excelente cierre! Ya tengo todas tus respuestas en mi historia clínica educativa. Veamos tu resultado..." }
+        },
+        {
+          "texto": "Buscando en internet en general y revisando los primeros resultados que aparezcan.",
+          "puntos": 1,
+          "reaccion": { "emocion": "neutral", "texto": "Listo, hemos terminado las 10 preguntas. Déjame revisar tus respuestas y darte mi orientación." }
+        },
+        {
+          "texto": "En redes sociales o recomendaciones de conocidos.",
+          "puntos": 0,
+          "reaccion": { "emocion": "neutral", "texto": "Con esto completamos las 10 situaciones. Permíteme analizar tus respuestas para conversar sobre ellas." }
+        }
+      ]
+    }
+  ],
+  "nivelesResultado": [
+    {
+      "minPuntos": 0,
+      "maxPuntos": 4,
+      "nivel": "Nivel 1 • Zona de Mitos y Dudas Frecuentes",
+      "emocionResumen": "neutral",
+      "colorBadge": "var(--color-warning)",
+      "dialogoFinal": [
+        { "habla": "medico", "emocion": "neutral", "texto": "Gracias por responder con total sinceridad. Veo que hoy hay varios mitos y rumores que te generan mucha cautela frente a la vacuna." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Es completamente normal dudar cuando circula tanta información contradictoria, pero quiero darte tranquilidad: la vacuna no causa infertilidad ni adelanta la vida sexual." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Mi recomendación es que te acerques a tu punto de vacunación del PAI o hables con una enfermera antes de decidir con base en cadenas de redes." }
+      ],
+      "recomendaciones": [
+        "Agenda un espacio breve de orientación en tu punto de vacunación del PAI para resolver tus inquietudes cara a cara.",
+        "Recuerda: la vacuna es preventiva, cuenta con décadas de respaldo científico y no afecta la fertilidad.",
+        "Explora junto a tu hijo/a la ruta de estudiantes de VPHéroes para conocer los conceptos básicos de forma sencilla."
+      ]
+    },
+    {
+      "minPuntos": 5,
+      "maxPuntos": 8,
+      "nivel": "Nivel 2 • Primeros Pasos con Confusión",
+      "emocionResumen": "neutral",
+      "colorBadge": "var(--color-warning)",
+      "dialogoFinal": [
+        { "habla": "medico", "emocion": "neutral", "texto": "He revisado tus respuestas. Se nota que te importa cuidar la salud de tu familia, aunque todavía tienes varias dudas sueltas sobre cómo funciona la vacuna." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Por ejemplo, es muy común pensar que es solo para niñas o que conviene esperar más edad, cuando aplicarla entre los 9 y 17 años protege tanto a niñas como a niños." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Te sugiero anotar tus 2 o 3 preguntas principales y consultarlas directamente en tu IPS o en las fuentes oficiales que te dejo a continuación." }
+      ],
+      "recomendaciones": [
+        "Ten presente que tanto niñas como niños se benefician de la vacunación temprana (9 a 17 años).",
+        "Anota las dudas que más te inquietan y resuélvelas directamente con el personal de enfermería.",
+        "Verifica siempre en páginas oficiales (Minsalud, OPS, OMS) antes de creer rumores de redes."
+      ]
+    },
+    {
+      "minPuntos": 9,
+      "maxPuntos": 13,
+      "nivel": "Nivel 3 • En Camino hacia una Decisión Informada",
+      "emocionResumen": "neutral",
+      "colorBadge": "var(--color-secondary)",
+      "dialogoFinal": [
+        { "habla": "medico", "emocion": "neutral", "texto": "¡Vas por muy buen camino! Tienes claridad sobre el valor preventivo de la vacuna y sabes que es una medida importante de salud." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Aún podemos afinar algunos detalles, como recordar que la vacuna previene nuevas infecciones (no trata previas) y abrir más espacio para hablar sin pena en casa." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Te recomiendo conversar hoy mismo con tu hijo o hija sobre lo que han escuchado en el colegio y revisar juntos los recursos oficiales." }
+      ],
+      "recomendaciones": [
+        "Abre un espacio tranquilo de diálogo en casa: escuchar sin juzgar desarma cualquier tabú.",
+        "Recuerda que vacunar antes de una posible exposición ofrece la mejor respuesta inmunitaria.",
+        "Consulta el carné o el punto PAI más cercano para verificar si el esquema está al día."
+      ]
+    },
+    {
+      "minPuntos": 14,
+      "maxPuntos": 17,
+      "nivel": "Nivel 4 • Tutor/a Bien Preparado/a",
+      "emocionResumen": "neutral",
+      "colorBadge": "var(--color-primary)",
+      "dialogoFinal": [
+        { "habla": "medico", "emocion": "neutral", "texto": "¡Excelente consulta! Demuestras tener información muy sólida, sabes filtrar rumores y mantienes una actitud abierta para acompañar a tus hijos." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Tu papel como adulto de confianza es fundamental para que los jóvenes se sientan seguros y hagan preguntas al equipo de salud sin miedo." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Como siguiente paso, invita a tu hijo/a a completar las 6 misiones de VPHéroes y revisen juntos la guía oficial del PAI." }
+      ],
+      "recomendaciones": [
+        "Invita a tu hijo/a a completar las 6 misiones de VPHéroes y conversen sobre 'Mi siguiente paso'.",
+        "Acompáñale a resolver cualquier duda puntual con el equipo de salud para reforzar su confianza.",
+        "Comparte fuentes verificadas si surgen dudas en grupos de familias del colegio."
+      ]
+    },
+    {
+      "minPuntos": 18,
+      "maxPuntos": 20,
+      "nivel": "Nivel 5 • Aliado/a Ejemplar de la Prevención",
+      "emocionResumen": "neutral",
+      "colorBadge": "var(--color-accent-dark)",
+      "dialogoFinal": [
+        { "habla": "medico", "emocion": "neutral", "texto": "¡Vaya puntaje! Me quito el sombrero: tienes un dominio ejemplar sobre la prevención del VPH y cero prejuicios alrededor del tema." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Entiendes perfectamente que vacunarse a tiempo protege a niñas y niños, que no reemplaza los controles futuros y que hablar con respeto en familia lo cambia todo." },
+        { "habla": "medico", "emocion": "neutral", "texto": "Sigue siendo ese referente confiable en tu hogar y comunidad. Aquí tienes los enlaces oficiales para consultar esquemas y jornadas vigentes." }
+      ],
+      "recomendaciones": [
+        "Tu acompañamiento informado es el mejor respaldo para decisiones saludables y sin miedo.",
+        "Verifica en tu IPS o punto PAI el estado del esquema de vacunación si aún no se ha aplicado.",
+        "Sigue promoviendo conversaciones respetuosas y basadas en fuentes oficiales en tu entorno."
+      ]
+    }
+  ],
+  "enlacesOficialesPadres": [
+    {
+      "nombre": "Ministerio de Salud y Protección Social - Lineamientos Vacunación VPH",
+      "url": "https://www.minsalud.gov.co"
+    },
+    {
+      "nombre": "Organización Panamericana de la Salud (OPS) - Preguntas frecuentes para padres",
+      "url": "https://www.paho.org/es/temas/virus-papiloma-humano-vph"
+    },
+    {
+      "nombre": "Organización Mundial de la Salud (OMS) - Seguridad de las vacunas contra el VPH",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
+    }
+  ]
+}

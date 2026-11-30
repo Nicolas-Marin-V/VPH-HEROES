@@ -1,0 +1,90 @@
+{
+  "config": {
+    "rutaBaseImagenes": "./assets/img/personajes/",
+    "extension": "png"
+  },
+  "personajes": {
+    "nina": {
+      "nombre": "Valeria",
+      "rol": "Estudiante",
+      "colorEtiqueta": "var(--color-primary)"
+    },
+    "medico": {
+      "nombre": "Dr. Escudo",
+      "rol": "Equipo de Salud",
+      "colorEtiqueta": "var(--color-secondary)"
+    },
+    "villano": {
+      "nombre": "Don Papiloma",
+      "rol": "El Virus",
+      "colorEtiqueta": "var(--color-warning)"
+    }
+  },
+  "escenas": {
+    "prologo": [
+      { "habla": "nina", "emocion": "asustada", "texto": "Acabo de leer un montón de mensajes raros en el grupo del colegio sobre la vacunación del VPH... ya no sé qué creer." },
+      { "habla": "villano", "emocion": "neutral", "texto": "¡Jajaja! ¡Exacto! Mientras todos repitan rumores sin verificar, nadie sabrá cómo me transmito ni cómo detenerme." },
+      { "habla": "nina", "emocion": "asustada", "texto": "¿Y tú quién eres? ¡Tienes forma de virus con bigote!" },
+      { "habla": "villano", "emocion": "neutral", "texto": "Soy Don Papiloma. Me encanta pasar desapercibido y alimentarme de los mitos, la vergüenza y el miedo." },
+      { "habla": "medico", "emocion": "enojado", "texto": "¡Alto ahí, Don Papiloma! No permitiré que confundas a los jóvenes con rumores sin fundamento." },
+      { "habla": "nina", "emocion": "neutral", "texto": "¿Usted quién es, doctor?" },
+      { "habla": "medico", "emocion": "neutral", "texto": "Soy el Dr. Escudo. Represento al equipo de salud y a la vacunación preventiva: mi trabajo es darte información clara y respaldada por la ciencia." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Y tú, que estás al otro lado de la pantalla, vas a acompañar a Valeria. La mejor defensa no es el miedo, sino saber cómo cuidarte." },
+      { "habla": "villano", "emocion": "enojado", "texto": "¡Bah! Hablar es muy fácil. Los reto a superar 6 pruebas antes de que logren armar su escudo completo." },
+      { "habla": "nina", "emocion": "feliz", "texto": "¡Aceptamos el reto! Vamos juntos a descubrir la verdad." }
+    ],
+    "mision_1_intro": [
+      { "habla": "villano", "emocion": "neutral", "texto": "¡Nadie sospecha lo común que soy! Seguro creen que si alguien me tiene, se nota al instante." },
+      { "habla": "medico", "emocion": "sorprendido", "texto": "¿De verdad sigues usando ese truco viejo? Vamos a mostrarle a Valeria y a quien juega qué es realmente el VPH." }
+    ],
+    "mision_1_outro": [
+      { "habla": "villano", "emocion": "herido", "texto": "¡Agh! Ya saben que la mayoría de veces no doy síntomas y que no soy motivo de culpa..." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Muy buen comienzo. Entender que el virus es común y no motivo de juicio quita cualquier estigma." }
+    ],
+    "mision_2_intro": [
+      { "habla": "villano", "emocion": "enojado", "texto": "Bueno, ¿y qué? Seguro piensan que la vacuna es una poción mágica que lo cura todo o que no hace nada." },
+      { "habla": "medico", "emocion": "enojado", "texto": "Ni lo uno ni lo otro. La vacuna previene, no trata infecciones previas. ¡Separemos lo que SÍ hace de lo que NO hace!" }
+    ],
+    "mision_2_outro": [
+      { "habla": "villano", "emocion": "herido", "texto": "¡No! Ya entendieron que la vacuna bloquea nuevas infecciones antes de que ocurran..." },
+      { "habla": "nina", "emocion": "feliz", "texto": "¡Exacto! Prevenir a tiempo es construir un escudo antes del problema." }
+    ],
+    "mision_3_intro": [
+      { "habla": "nina", "emocion": "neutral", "texto": "Doctor, ¿por qué se recomienda vacunarse entre los 9 y 17 años y no esperar a ser adulto?" },
+      { "habla": "medico", "emocion": "neutral", "texto": "Ordenemos esta línea de tiempo para que tú y Valeria vean cómo responde el sistema inmunitario cuando actúas temprano." }
+    ],
+    "mision_3_outro": [
+      { "habla": "villano", "emocion": "enojado", "texto": "¡Grr! Si crean defensas antes de cualquier exposición, me cierran la puerta desde el principio." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Así funciona la prevención inteligente: anticiparse cuando el cuerpo responde mejor." }
+    ],
+    "mision_4_intro": [
+      { "habla": "nina", "emocion": "asustada", "texto": "La verdad me dan un poco de nervios las vacunas y no sé qué decirle a la enfermera..." },
+      { "habla": "medico", "emocion": "sorprendido", "texto": "¡No tienes por qué preocuparte! Sentir nervios es completamente normal, pero el proceso es muy rápido y sencillo." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Repasemos juntos los 4 pasos de una visita tranquila al punto de vacunación." }
+    ],
+    "mision_4_outro": [
+      { "habla": "nina", "emocion": "feliz", "texto": "¡Qué alivio! Hacer preguntas al equipo de salud es mi derecho y es súper rápido." },
+      { "habla": "villano", "emocion": "herido", "texto": "¡Se acabó mi truco de asustar con la visita médica!" }
+    ],
+    "mision_5_intro": [
+      { "habla": "villano", "emocion": "neutral", "texto": "Pueden saber mucho, pero seguro en casa o con amigos les da pena hablar sin discutir o juzgar." },
+      { "habla": "medico", "emocion": "enojado", "texto": "El silencio es tu mejor aliado, Don Papiloma. Vamos a practicar cómo conversar con respeto y apoyar a quienes tienen dudas." }
+    ],
+    "mision_5_outro": [
+      { "habla": "nina", "emocion": "feliz", "texto": "Hablar con calma y fuentes confiables desarma cualquier tabú." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Excelente trabajo. Una buena conversación en familia multiplica la protección." }
+    ],
+    "mision_6_intro": [
+      { "habla": "villano", "emocion": "enojado", "texto": "¡Es mi última carta! ¡Lanzaré los mitos más famosos de internet sobre infertilidad y quién debe vacunarse!" },
+      { "habla": "medico", "emocion": "sorprendido", "texto": "¡Cuánta desinformación junta! ¡Es increíble los inventos que circulan en redes!" },
+      { "habla": "medico", "emocion": "neutral", "texto": "Valeria y tú tienen la última palabra: usen su lupa de detective y contrasten cada frase con la ciencia." }
+    ],
+    "mision_6_outro": [
+      { "habla": "villano", "emocion": "herido", "texto": "¡Imposible! Sin mitos ni rumores no tengo ningún poder aquí... ¡me retiro!" },
+      { "habla": "nina", "emocion": "feliz", "texto": "¡Lo logramos! ¡Completamos las 6 insignias de nuestro escudo!" },
+      { "habla": "medico", "emocion": "neutral", "texto": "¡Felicitaciones a ti que completaste toda esta aventura! Demostraste pensamiento crítico y ganas de cuidar tu salud." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Recuerda algo muy importante: estas insignias representan todo lo que aprendiste hoy, pero no reemplazan la vacuna ni la consulta médica." },
+      { "habla": "medico", "emocion": "neutral", "texto": "Ahora entra a 'Mi siguiente paso', conversa lo que aprendiste con tu familia y acércate con confianza a tu punto de salud si tienes dudas. ¡Siempre estaremos para orientarte!" }
+    ]
+  }
+}

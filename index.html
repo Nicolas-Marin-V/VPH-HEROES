@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPHéroes - Educación y Prevención</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            app: 'var(--color-bg-app)',
+            surface: 'var(--color-surface)',
+            muted: 'var(--color-surface-muted)',
+            primary: {
+              DEFAULT: 'var(--color-primary)',
+              dark: 'var(--color-primary-dark)',
+              light: 'var(--color-primary-light)',
+            },
+            secondary: {
+              DEFAULT: 'var(--color-secondary)',
+              dark: 'var(--color-secondary-dark)',
+              light: 'var(--color-secondary-light)',
+            },
+            accent: {
+              DEFAULT: 'var(--color-accent)',
+              dark: 'var(--color-accent-dark)',
+            },
+            locked: {
+              DEFAULT: 'var(--color-locked)',
+              dark: 'var(--color-locked-dark)',
+              text: 'var(--color-locked-text)',
+            },
+            ink: {
+              DEFAULT: 'var(--color-text-main)',
+              muted: 'var(--color-text-muted)',
+            },
+            line: 'var(--color-border)',
+            warning: {
+              DEFAULT: 'var(--color-warning)',
+              dark: 'var(--color-warning-dark)',
+              light: 'var(--color-warning-light)',
+            },
+            info: {
+              soft: 'var(--color-info-soft)',
+              border: 'var(--color-info-border)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body x-data="vpHeroesApp()" :data-theme="highContrast ? 'high-contrast' : 'default'" class="min-h-screen flex flex-col select-none">
+
+  <!-- ======================================================================
+       PANTALLA 1: SELECTOR DE PERFIL (Estudiante vs Madre / Padre / Tutor)
+       ====================================================================== -->
+  <template x-if="currentView === 'welcome'">
+    <main class="flex-1 flex flex-col items-center justify-center p-6 max-w-xl mx-auto text-center">
+      <!-- Barra de accesibilidad -->
+      <div class="w-full flex justify-end gap-2 mb-6">
+        <button @click="cycleFontSize()" title="Cambiar tamaño de letra" class="px-3 py-1.5 rounded-xl bg-surface border-2 border-line text-ink font-black text-xs hover:bg-muted transition cursor-pointer">
+          Aa <span x-text="`${fontScale}%`"></span>
+        </button>
+        <button @click="toggleContrast()" title="Alternar alto contraste" class="px-3 py-1.5 rounded-xl bg-surface border-2 border-line text-ink font-black text-xs hover:bg-muted transition cursor-pointer">
+          🌓 Contraste
+        </button>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-light border border-secondary text-secondary font-black text-xs uppercase tracking-wider mb-3">
+        🛡️ Estrategia Educativa VPHéroes
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-2 text-ink">¿Quién nos visita hoy?</h1>
+      <p class="text-ink-muted font-bold text-base mb-8">
+        Elige tu perfil para adaptar la experiencia con información clara y respaldada por fuentes oficiales.
+      </p>
+
+      <!-- Tarjetas de Selección de Perfil -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-8">
+        <!-- Opción 1: Niño / Adolescente -->
+        <button
+          @click="startAdventure()"
+          class="btn-3d bg-surface border-2 border-primary rounded-3xl p-6 text-left flex flex-col items-center text-center hover:bg-primary-light/30 transition cursor-pointer group">
+          <div class="w-20 h-20 rounded-2xl bg-primary-light border-2 border-primary flex items-center justify-center text-4xl mb-4 group-hover:scale-105 transition">
+            🎒
+          </div>
+          <span class="text-xs font-black uppercase text-primary tracking-wider mb-1">9 a 17 años</span>
+          <h2 class="text-xl font-black text-ink mb-2">Soy estudiante</h2>
+          <p class="text-xs font-bold text-ink-muted leading-relaxed">
+            Acompaña a Valeria y al Dr. Escudo en 6 misiones interactivas para armar tu escudo de conocimiento.
+          </p>
+        </button>
+
+        <!-- Opción 2: Padre / Madre / Tutor -->
+        <button
+          @click="startParentRoute()"
+          class="btn-3d bg-surface border-2 border-secondary rounded-3xl p-6 text-left flex flex-col items-center text-center hover:bg-secondary-light/30 transition cursor-pointer group">
+          <div class="w-20 h-20 rounded-2xl bg-secondary-light border-2 border-secondary flex items-center justify-center text-4xl mb-4 group-hover:scale-105 transition">
+            🩺
+          </div>
+          <span class="text-xs font-black uppercase text-secondary tracking-wider mb-1">Familias y cuidadores</span>
+          <h2 class="text-xl font-black text-ink mb-2">Soy madre, padre o tutor</h2>
+          <p class="text-xs font-bold text-ink-muted leading-relaxed">
+            Realiza un breve chequeo preventivo con el Dr. Escudo y recibe recomendaciones personalizadas.
+          </p>
+        </button>
+      </div>
+
+      <!-- Aviso ético obligatorio -->
+      <div class="bg-surface border-2 border-line rounded-2xl p-4 text-left text-xs sm:text-sm shadow-sm w-full">
+        <p class="font-extrabold text-secondary mb-1">ℹ️ Aviso de privacidad y alcance:</p>
+        <p class="text-ink-muted leading-relaxed">
+          Esta herramienta es <strong>100% educativa y anónima</strong>. No solicita ni almacena datos personales, y sus resultados no reemplazan una consulta médica ni certifican estado de vacunación.
+        </p>
+      </div>
+    </main>
+  </template>
+
+  <!-- ======================================================================
+       PANTALLA 2: RUTA DE MISIONES (Estudiantes)
+       ====================================================================== -->
+  <template x-if="currentView === 'map'">
+	<div class="flex-1 flex flex-col map-canvas-bg">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b-2 border-line px-3 sm:px-4 py-3">
+        <div class="max-w-2xl mx-auto flex items-center gap-1.5 sm:gap-2.5">
+
+          <button @click="confirmReset()" title="Cambiar perfil o reiniciar" class="p-2 rounded-xl border-2 border-line text-ink hover:bg-muted transition cursor-pointer">🔄</button>
+
+          <div class="flex-1 flex flex-col gap-1 min-w-0">
+            <div class="flex justify-between text-xs font-extrabold text-ink-muted px-1">
+              <span>Progreso</span>
+              <span x-text="`${completedCount}/${missions.length}`"></span>
+            </div>
+            <div class="h-4 bg-muted rounded-full overflow-hidden p-0.5 border border-line">
+              <div class="h-full bg-primary rounded-full transition-all duration-500 ease-out relative" :style="`width: ${progressPercent}%`">
+                <div class="h-1 bg-white/30 rounded-full mx-1.5 mt-0.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <button @click="cycleFontSize()" title="Cambiar tamaño de letra" class="px-2 py-2 rounded-xl border-2 border-line text-ink font-black text-xs hover:bg-muted transition cursor-pointer shrink-0">Aa</button>
+          <button @click="toggleContrast()" title="Alto contraste" class="p-2 rounded-xl border-2 border-line text-ink hover:bg-muted transition cursor-pointer shrink-0">🌓</button>
+          <button @click="toggleSound()" title="Silenciar / Activar sonido" class="p-2 rounded-xl border-2 border-line text-ink hover:bg-muted transition cursor-pointer shrink-0" x-text="soundMuted ? '🔇' : '🔊'"></button>
+
+          <button @click="currentView = 'shield'" class="btn-3d px-3 py-2 rounded-xl bg-secondary border-secondary-dark text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shrink-0">
+            <span>🛡️</span>
+            <span class="hidden sm:inline">Mi escudo</span>
+          </button>
+        </div>
+      </header>
+
+<main class="flex-1 max-w-md w-full mx-auto px-4 py-8 flex flex-col items-center relative overflow-hidden">
+
+        <!-- Tarjeta superior de misión actual -->
+        <div class="w-full bg-primary text-white rounded-2xl p-4 mb-10 border-b-4 border-primary-dark flex items-center justify-between shadow-sm relative z-10">
+          <div>
+            <p class="text-xs font-extrabold uppercase opacity-90" x-text="`Misión ${activeMission.id} de 6`"></p>
+            <h2 class="text-lg font-black leading-tight" x-text="activeMission.title"></h2>
+          </div>
+          <button @click="openMission(activeMission)" class="bg-white text-primary-dark font-black text-xs uppercase px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition cursor-pointer">
+            Jugar
+          </button>
+        </div>
+
+
+          <!-- Nodos de las 6 misiones -->
+          <template x-for="(mission, index) in missions" :key="mission.id">
+            <div class="relative z-10 flex flex-col items-center transition-transform" :style="`transform: translateX(${getZigzagOffset(index)}px)`">
+              <div x-show="isNextMission(mission.id)" class="mb-2 px-3 py-1 rounded-xl bg-surface border-2 border-line text-primary font-black text-xs uppercase tracking-wider shadow-sm animate-bounce">
+                ¡Empieza aquí!
+              </div>
+
+              <button
+                @click="openMission(mission)"
+                :class="{
+                  'bg-accent border-accent-dark text-ink': mission.completed,
+                  'bg-primary border-primary-dark text-white node-pulse': !mission.completed && isNextMission(mission.id),
+                  'bg-secondary border-secondary-dark text-white': !mission.completed && !isNextMission(mission.id)
+                }"
+                class="mission-node flex items-center justify-center text-3xl shadow-md cursor-pointer relative">
+                <span x-text="mission.completed ? '⭐' : mission.icon"></span>
+                <span x-show="mission.completed" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary border-2 border-white text-white text-xs flex items-center justify-center font-black">✓</span>
+              </button>
+
+              <span class="mt-2 px-2.5 py-0.5 rounded-lg bg-surface/85 border border-line/60 text-xs font-extrabold text-ink text-center max-w-[140px] shadow-2xs" x-text="mission.title"></span>
+            </div>
+          </template>
+
+          <!-- Hito final -->
+          <div class="relative z-10 mt-4 flex flex-col items-center">
+            <button
+              @click="openNextStep()"
+              :class="completedCount === 6 ? 'bg-accent border-accent-dark text-ink node-pulse cursor-pointer' : 'bg-locked border-locked-dark text-locked-text cursor-pointer'"
+              class="btn-3d px-6 py-4 rounded-2xl font-black text-base flex items-center gap-3 shadow-md">
+              <span class="text-2xl" x-text="completedCount === 6 ? '🏆' : '🔒'"></span>
+              <div class="text-left">
+                <div class="text-xs uppercase opacity-80">Hito Final</div>
+                <div>Mi siguiente paso</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- ======================================================================
+       PANTALLA 3: MI ESCUDO DE CONOCIMIENTO (Estudiantes)
+       ====================================================================== -->
+  <template x-if="currentView === 'shield'">
+    <section class="flex-1 max-w-xl w-full mx-auto p-6 flex flex-col">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-black">🛡️ Mi escudo de conocimiento</h2>
+        <button @click="currentView = 'map'" class="px-3 py-1.5 rounded-xl bg-surface border-2 border-line font-extrabold text-sm hover:bg-muted cursor-pointer">✕ Volver</button>
+      </div>
+
+      <div class="bg-secondary-light border-2 border-secondary rounded-2xl p-4 text-sm mb-6">
+        <p class="font-bold text-ink">
+          Las insignias representan los temas que has explorado en VPHéroes. <strong>No equivalen a estar vacunado/a ni otorgan inmunidad médica.</strong>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
+        <template x-for="mission in missions" :key="mission.id">
+          <div :class="mission.completed ? 'bg-surface border-accent' : 'bg-muted/60 border-line opacity-70'" class="border-2 rounded-2xl p-4 flex flex-col items-center text-center transition">
+            <div :class="mission.completed ? 'bg-accent/20 text-accent' : 'bg-locked text-locked-text'" class="w-16 h-16 rounded-full flex items-center justify-center text-3xl mb-2">
+              <span x-text="mission.completed ? mission.badgeIcon : '🔒'"></span>
+            </div>
+            <p class="font-black text-sm leading-tight" x-text="mission.badgeName"></p>
+            <p class="text-xs text-ink-muted mt-1" x-text="mission.completed ? 'Obtenida' : `Misión ${mission.id}`"></p>
+          </div>
+        </template>
+      </div>
+
+      <button @click="openNextStep()" :class="completedCount === 6 ? 'bg-primary border-primary-dark text-white' : 'bg-locked border-locked-dark text-locked-text'" class="btn-3d w-full py-3.5 rounded-2xl font-black uppercase tracking-wide mt-auto cursor-pointer">
+        Ir a "Mi siguiente paso"
+      </button>
+    </section>
+  </template>
+
+  <!-- ======================================================================
+       PANTALLA 4: MI SIGUIENTE PASO (Estudiantes)
+       ====================================================================== -->
+  <template x-if="currentView === 'nextStep'">
+    <section class="flex-1 max-w-xl w-full mx-auto p-6 flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-black text-primary">🏆 ¡Completaste tu escudo!</h2>
+        <button @click="currentView = 'map'" class="px-3 py-1.5 rounded-xl bg-surface border-2 border-line font-extrabold text-sm hover:bg-muted cursor-pointer">✕ Mapa</button>
+      </div>
+
+      <p class="text-ink-muted font-bold mb-6">Ahora que conoces lo esencial sobre el VPH y la prevención, estos son pasos reales que puedes dar:</p>
+
+      <div class="space-y-4 mb-8">
+        <div class="bg-surface border-2 border-line rounded-2xl p-4">
+          <h3 class="font-black text-base mb-1">💬 1. Conversa en familia</h3>
+          <p class="text-sm text-ink-muted">Comparte lo que aprendiste con tu mamá, papá o un adulto de confianza.</p>
+        </div>
+        <div class="bg-surface border-2 border-line rounded-2xl p-4">
+          <h3 class="font-black text-base mb-1">🩺 2. Consulta con el equipo de salud</h3>
+          <p class="text-sm text-ink-muted">Resuelve tus dudas individuales en tu punto de atención o consulta por el Programa Ampliado de Inmunizaciones (PAI).</p>
+        </div>
+        <div class="bg-surface border-2 border-line rounded-2xl p-4">
+          <h3 class="font-black text-base mb-2">🔗 3. Fuentes oficiales verificadas</h3>
+          <ul class="text-sm font-bold text-secondary space-y-1.5 underline">
+            <template x-for="link in (officialResources?.enlacesOficiales || [])" :key="link.url">
+              <li><a :href="link.url" target="_blank" rel="noopener" x-text="link.nombre"></a></li>
+            </template>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ======================================================================
+       PANTALLA 5: MINIJUEGOS (Estudiantes)
+       ====================================================================== -->
+  <template x-if="currentView === 'game'">
+    <div class="flex-1 flex flex-col bg-surface">
+
+      <header class="max-w-2xl w-full mx-auto px-4 pt-5 pb-3 flex items-center gap-3">
+        <button @click="exitGame()" aria-label="Salir" class="text-ink-muted hover:text-ink text-2xl font-black px-2 cursor-pointer">✕</button>
+        <div class="flex-1 h-4 bg-muted rounded-full overflow-hidden p-0.5 border border-line">
+          <div class="h-full bg-primary rounded-full transition-all duration-300" :style="`width: ${currentGameProgress}%`"></div>
+        </div>
+        <button @click="cycleFontSize()" title="Tamaño de letra" class="px-2 py-1 rounded-lg border border-line text-xs font-black text-ink cursor-pointer">Aa</button>
+        <button @click="toggleContrast()" title="Contraste" class="text-base cursor-pointer">🌓</button>
+        <button @click="toggleSound()" class="text-base cursor-pointer" x-text="soundMuted ? '🔇' : '🔊'"></button>
+      </header>
+
+      <div x-show="isLoadingMission" class="flex-1 flex items-center justify-center p-6 text-ink-muted font-extrabold">Cargando misión...</div>
+
+      <div x-show="!isLoadingMission && loadError" class="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
+        <span class="text-4xl mb-3">🚧</span>
+        <p class="font-extrabold text-ink mb-6" x-text="loadError"></p>
+        <button @click="exitGame()" class="btn-3d px-6 py-3 rounded-2xl bg-secondary border-secondary-dark text-white font-black cursor-pointer">Volver al mapa</button>
+      </div>
+
+      <!-- MECÁNICA A: OPCIÓN MÚLTIPLE Y DIÁLOGOS -->
+      <template x-if="!isLoadingMission && !loadError && !isCurrentGameFinished && (activeGameMission?.mechanic === 'opcion_multiple' || activeGameMission?.mechanic === 'dialogo')">
+        <div class="flex-1 flex flex-col justify-between">
+          <main class="flex-1 max-w-xl w-full mx-auto px-4 py-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-secondary-light border-2 border-secondary flex items-center justify-center text-2xl shrink-0" x-text="activeGameMission?.mechanic === 'dialogo' ? '💬' : '🛡️'"></div>
+                <div class="bg-app border-2 border-line rounded-2xl p-4 flex-1">
+                  <p class="text-xs font-extrabold uppercase text-secondary mb-1" x-text="mcGame.currentQuestion?.personaje || activeGameMission?.title"></p>
+                  <h2 class="text-lg sm:text-xl font-black leading-snug text-ink" x-text="mcGame.currentQuestion?.pregunta"></h2>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <template x-for="opt in mcGame.currentQuestion?.opciones" :key="opt.id">
+                  <button
+                    @click="selectMcOption(opt.id)"
+                    :disabled="mcGame.evaluation !== null"
+                    :class="{
+                      'bg-secondary-light border-secondary text-ink': mcGame.selectedOptionId === opt.id && !mcGame.evaluation,
+                      'bg-primary-light border-primary text-ink': mcGame.evaluation && opt.id === mcGame.currentQuestion.respuestaCorrecta,
+                      'bg-info-soft border-info-border text-ink': mcGame.evaluation && mcGame.selectedOptionId === opt.id && opt.id !== mcGame.currentQuestion.respuestaCorrecta,
+                      'bg-surface border-line text-ink hover:bg-muted/50': mcGame.selectedOptionId !== opt.id && (!mcGame.evaluation || opt.id !== mcGame.currentQuestion.respuestaCorrecta)
+                    }"
+                    class="btn-3d w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-center gap-3 cursor-pointer transition">
+                    <span class="w-8 h-8 rounded-xl border-2 border-current/30 flex items-center justify-center font-black text-xs shrink-0" x-text="opt.id"></span>
+                    <span x-text="opt.texto"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <div x-show="!mcGame.evaluation" class="pt-6 pb-4">
+              <button @click="checkMcAnswer()" :disabled="!mcGame.selectedOptionId" :class="mcGame.selectedOptionId ? 'bg-primary border-primary-dark text-white cursor-pointer' : 'bg-locked border-locked-dark text-locked-text cursor-not-allowed'" class="btn-3d w-full py-4 rounded-2xl font-black uppercase tracking-wider">Comprobar</button>
+            </div>
+          </main>
+
+          <div x-show="mcGame.evaluation !== null" :class="{'bg-primary-light border-primary': mcGame.evaluation?.status === 'correct', 'bg-warning-light border-warning': mcGame.evaluation?.status === 'unsure', 'bg-info-soft border-info-border': mcGame.evaluation?.status === 'incorrect'}" class="border-t-4 px-4 py-5">
+            <div class="max-w-xl mx-auto flex flex-col gap-3">
+              <div class="flex items-start gap-3">
+                <span class="text-2xl" x-text="mcGame.evaluation?.status === 'correct' ? '🎉' : (mcGame.evaluation?.status === 'unsure' ? '💡' : '📘')"></span>
+                <div class="flex-1">
+                  <h3 class="font-black text-base text-ink" x-text="mcGame.evaluation?.status === 'correct' ? '¡Excelente!' : (mcGame.evaluation?.status === 'unsure' ? '¡Buena oportunidad para aprender!' : 'Aclaremos este dato')"></h3>
+                  <p class="text-sm font-bold text-ink mt-1 leading-relaxed" x-text="mcGame.evaluation?.feedbackText"></p>
+                  <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-ink-muted font-bold">
+                    <a :href="mcGame.evaluation?.fuente" target="_blank" rel="noopener" class="underline text-secondary">🔗 Ver fuente oficial</a>
+                    <span x-text="`Revisado: ${mcGame.evaluation?.fechaRevision}`"></span>
+                  </div>
+                </div>
+              </div>
+              <button @click="mcGame.nextStep()" class="btn-3d w-full py-3.5 rounded-2xl bg-primary border-primary-dark text-white font-black uppercase tracking-wider cursor-pointer">Continuar</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- MECÁNICA B: CLASIFICADOR -->
+      <template x-if="!isLoadingMission && !loadError && !isCurrentGameFinished && activeGameMission?.mechanic === 'clasificar'">
+        <div class="flex-1 flex flex-col justify-between">
+          <main class="flex-1 max-w-xl w-full mx-auto px-4 py-4 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-extrabold uppercase text-secondary text-center mb-2">Arrastra la tarjeta o toca una categoría</p>
+
+              <div
+                draggable="true"
+                @dragstart="$event.dataTransfer.setData('text/plain', 'card')"
+                class="bg-app border-2 border-line rounded-3xl p-6 text-center shadow-sm mb-6 cursor-grab active:cursor-grabbing">
+                <span class="text-3xl block mb-2">🃏</span>
+                <p class="text-lg sm:text-xl font-black leading-snug text-ink" x-text="clsGame.currentItem?.pregunta"></p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3">
+                <template x-for="cat in clsGame.categories" :key="cat.id">
+                  <button
+                    @click="classifyItem(cat.id)"
+                    @dragover.prevent="clsGame.isDraggingOver = cat.id"
+                    @dragleave="clsGame.isDraggingOver = null"
+                    @drop.prevent="clsGame.isDraggingOver = null; classifyItem(cat.id)"
+                    :disabled="clsGame.evaluation !== null"
+                    :class="{
+                      'ring-4 ring-secondary bg-secondary-light text-ink': clsGame.isDraggingOver === cat.id,
+                      'bg-primary-light border-primary text-ink': clsGame.evaluation && cat.id === clsGame.currentItem.respuestaCorrecta,
+                      'bg-surface border-line text-ink hover:bg-muted/60': !clsGame.evaluation || cat.id !== clsGame.currentItem.respuestaCorrecta
+                    }"
+                    class="btn-3d w-full p-4 rounded-2xl border-2 font-black text-base text-center cursor-pointer transition">
+                    <span x-text="cat.label"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+          </main>
+
+          <div x-show="clsGame.evaluation !== null" :class="{'bg-primary-light border-primary': clsGame.evaluation?.status === 'correct', 'bg-warning-light border-warning': clsGame.evaluation?.status === 'unsure', 'bg-info-soft border-info-border': clsGame.evaluation?.status === 'incorrect'}" class="border-t-4 px-4 py-5">
+            <div class="max-w-xl mx-auto flex flex-col gap-3">
+              <div class="flex items-start gap-3">
+                <span class="text-2xl" x-text="clsGame.evaluation?.status === 'correct' ? '🎉' : (clsGame.evaluation?.status === 'unsure' ? '💡' : '📘')"></span>
+                <div class="flex-1">
+                  <p class="text-sm font-bold text-ink leading-relaxed" x-text="clsGame.evaluation?.feedbackText"></p>
+                  <div class="mt-2 flex gap-3 text-xs text-ink-muted font-bold">
+                    <a :href="clsGame.evaluation?.fuente" target="_blank" rel="noopener" class="underline text-secondary">🔗 Fuente oficial</a>
+                    <span x-text="`Revisado: ${clsGame.evaluation?.fechaRevision}`"></span>
+                  </div>
+                </div>
+              </div>
+              <button @click="clsGame.nextStep()" class="btn-3d w-full py-3.5 rounded-2xl bg-primary border-primary-dark text-white font-black uppercase tracking-wider cursor-pointer">Continuar</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- MECÁNICA C: LÍNEA DE TIEMPO ARRASTRABLE -->
+      <template x-if="!isLoadingMission && !loadError && !isCurrentGameFinished && activeGameMission?.mechanic === 'linea_tiempo'">
+        <div class="flex-1 flex flex-col justify-between">
+          <main class="flex-1 max-w-xl w-full mx-auto px-4 py-4 flex flex-col justify-between">
+            <div>
+              <h2 class="text-base sm:text-lg font-black mb-1 text-ink" x-text="tlGame.instruction"></h2>
+              <p class="text-xs font-extrabold text-secondary mb-4">✋ Arrastra las tarjetas para ordenarlas (o usa las flechas)</p>
+
+              <div class="space-y-2.5">
+                <template x-for="(step, idx) in tlGame.userSteps" :key="step.id">
+                  <div
+                    :draggable="tlGame.evaluation === null"
+                    @dragstart="tlGame.onDragStart(idx)"
+                    @dragover.prevent="tlGame.onDragOver(idx)"
+                    @drop.prevent="dropTimeline(idx)"
+                    @dragend="tlGame.onDragEnd()"
+                    :class="{
+                      'opacity-50 scale-[0.98]': tlGame.draggedIndex === idx,
+                      'border-secondary ring-2 ring-secondary bg-secondary-light': tlGame.dragOverIndex === idx && tlGame.draggedIndex !== idx,
+                      'bg-app border-line': tlGame.dragOverIndex !== idx
+                    }"
+                    class="btn-3d border-2 rounded-2xl p-3.5 flex items-center gap-3 cursor-grab active:cursor-grabbing transition">
+
+                    <span x-show="!tlGame.evaluation" class="text-ink-muted font-black text-lg select-none" aria-hidden="true">⋮⋮</span>
+                    <span class="w-7 h-7 rounded-full bg-secondary text-white font-black text-xs flex items-center justify-center shrink-0" x-text="idx + 1"></span>
+                    <p class="flex-1 text-sm font-bold leading-snug text-ink" x-text="step.textoLimpio"></p>
+
+                    <div x-show="!tlGame.evaluation" class="flex flex-col gap-1">
+                      <button @click.stop="moveTimeline(idx, 'up')" :disabled="idx === 0" aria-label="Subir paso" class="px-2 py-0.5 rounded bg-surface border border-line text-xs font-black text-ink disabled:opacity-30 cursor-pointer">▲</button>
+                      <button @click.stop="moveTimeline(idx, 'down')" :disabled="idx === tlGame.userSteps.length - 1" aria-label="Bajar paso" class="px-2 py-0.5 rounded bg-surface border border-line text-xs font-black text-ink disabled:opacity-30 cursor-pointer">▼</button>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <div x-show="!tlGame.evaluation" class="pt-6 pb-4">
+              <button @click="checkTimelineOrder()" class="btn-3d w-full py-4 rounded-2xl bg-primary border-primary-dark text-white font-black uppercase tracking-wider cursor-pointer">Comprobar orden</button>
+            </div>
+          </main>
+
+          <div x-show="tlGame.evaluation !== null" :class="tlGame.evaluation?.status === 'correct' ? 'bg-primary-light border-primary' : 'bg-info-soft border-info-border'" class="border-t-4 px-4 py-5">
+            <div class="max-w-xl mx-auto flex flex-col gap-3">
+              <p class="text-sm font-bold text-ink leading-relaxed" x-text="tlGame.evaluation?.feedbackText"></p>
+              <div class="flex gap-3 text-xs text-ink-muted font-bold">
+                <a :href="tlGame.evaluation?.fuente" target="_blank" rel="noopener" class="underline text-secondary">🔗 Fuente oficial</a>
+                <span x-text="`Revisado: ${tlGame.evaluation?.fechaRevision}`"></span>
+              </div>
+              <button @click="tlGame.complete()" class="btn-3d w-full py-3.5 rounded-2xl bg-primary border-primary-dark text-white font-black uppercase tracking-wider cursor-pointer">Continuar</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- PANTALLA DE RECOMPENSA -->
+      <div x-show="isCurrentGameFinished" class="flex-1 max-w-md mx-auto px-6 py-10 flex flex-col items-center justify-center text-center">
+        <div class="w-28 h-28 rounded-full bg-accent/20 border-4 border-accent flex items-center justify-center text-6xl mb-6 animate-float">
+          <span x-text="activeGameMission?.badgeIcon"></span>
+        </div>
+        <h2 class="text-2xl font-black mb-2 text-ink">¡Misión completada!</h2>
+        <p class="text-ink-muted font-bold mb-6">
+          Has desbloqueado la insignia <strong class="text-ink" x-text="activeGameMission?.badgeName"></strong> para tu escudo de conocimiento.
+        </p>
+        <button @click="finishCurrentMission()" class="btn-3d w-full py-4 rounded-2xl bg-primary border-primary-dark text-white font-black uppercase tracking-wider cursor-pointer">
+          Reclamar insignia
+        </button>
+      </div>
+
+    </div>
+  </template>
+
+<!-- ======================================================================
+       PANTALLA 6: RUTA MADRES, PADRES Y TUTORES (Con Motor VN Oficial)
+       ====================================================================== -->
+  <template x-if="currentView === 'parentQuiz'">
+    <div class="flex-1 flex flex-col bg-app">
+
+      <!-- Barra superior de la consulta -->
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b-2 border-line px-4 py-3">
+        <div class="max-w-2xl mx-auto flex items-center gap-3">
+          <button @click="currentView = 'welcome'" title="Volver al inicio" class="px-3 py-1.5 rounded-xl border-2 border-line text-ink font-extrabold text-xs hover:bg-muted cursor-pointer">
+            ← Inicio
+          </button>
+
+          <div class="flex-1 flex flex-col gap-1">
+            <div class="flex justify-between text-xs font-extrabold text-ink-muted px-1">
+              <span>Consulta con el Dr. Escudo</span>
+              <span x-text="parentQuiz.isFinished ? 'Evaluación lista' : `Pregunta ${parentQuiz.currentIndex + 1} de ${parentQuiz.questions.length}`"></span>
+            </div>
+            <div class="h-3.5 bg-muted rounded-full overflow-hidden p-0.5 border border-line">
+              <div class="h-full bg-secondary rounded-full transition-all duration-300" :style="`width: ${parentQuiz.progressPercent}%`"></div>
+            </div>
+          </div>
+
+          <button @click="cycleFontSize()" title="Tamaño de letra" class="px-2 py-1.5 rounded-xl border-2 border-line text-ink font-black text-xs cursor-pointer">Aa</button>
+          <button @click="toggleContrast()" title="Contraste" class="p-1.5 rounded-xl border-2 border-line text-ink cursor-pointer">🌓</button>
+          <button @click="toggleSound()" title="Sonido" class="p-1.5 rounded-xl border-2 border-line text-ink cursor-pointer" x-text="soundMuted ? '🔇' : '🔊'"></button>
+        </div>
+      </header>
+
+      <!-- FASE A: LAS 10 PREGUNTAS -->
+      <main
+        x-show="!parentQuiz.isFinished && parentQuiz.currentQuestion"
+        class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col justify-between">
+
+        <div class="bg-surface border-2 border-line rounded-3xl p-5 sm:p-6 mb-4 shadow-xs">
+          <span class="inline-block px-3 py-1 rounded-lg bg-secondary-light text-secondary font-black text-xs mb-3" x-text="`Pregunta ${parentQuiz.currentIndex + 1} de ${parentQuiz.questions.length}`"></span>
+          <h2 class="text-lg sm:text-xl font-black text-ink leading-snug mb-5" x-text="parentQuiz.currentQuestion?.enunciado"></h2>
+
+          <div class="space-y-3">
+            <template x-for="(opt, idx) in parentQuiz.currentQuestion?.opciones" :key="idx">
+              <button
+                @click="selectParentOption(idx)"
+                :class="parentQuiz.selectedOptionIndex === idx
+                  ? 'bg-secondary-light border-secondary text-ink ring-2 ring-secondary/40'
+                  : 'bg-app border-line text-ink hover:bg-muted/60'"
+                class="btn-3d w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-start gap-3 cursor-pointer transition">
+                <span
+                  :class="parentQuiz.selectedOptionIndex === idx ? 'bg-secondary text-white border-secondary' : 'border-line text-ink-muted'"
+                  class="w-7 h-7 rounded-full border-2 flex items-center justify-center font-black text-xs shrink-0 mt-0.5"
+                  x-text="['A', 'B', 'C'][idx]">
+                </span>
+                <span class="leading-relaxed" x-text="opt.texto"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+
+        <!-- Navegación Anterior / Siguiente -->
+        <div class="flex gap-3 pt-2 pb-6">
+          <button
+            x-show="parentQuiz.currentIndex > 0"
+            @click="parentQuiz.prevQuestion()"
+            class="btn-3d px-5 py-4 rounded-2xl bg-surface border-2 border-line text-ink font-black text-sm uppercase cursor-pointer">
+            ← Anterior
+          </button>
+
+          <button
+            @click="nextParentStep()"
+            :disabled="parentQuiz.selectedOptionIndex === null"
+            :class="parentQuiz.selectedOptionIndex !== null
+              ? 'bg-secondary border-secondary-dark text-white cursor-pointer'
+              : 'bg-locked border-locked-dark text-locked-text cursor-not-allowed'"
+            class="btn-3d flex-1 py-4 rounded-2xl font-black uppercase tracking-wider text-sm sm:text-base">
+            <span x-text="parentQuiz.currentIndex + 1 === parentQuiz.questions.length ? 'Finalizar consulta →' : 'Responder al Dr. Escudo →'"></span>
+          </button>
+        </div>
+      </main>
+
+      <!-- FASE B: FICHA DE RESULTADOS, RECOMENDACIONES Y FUENTES PARA PADRES -->
+      <main
+        x-show="parentQuiz.isFinished && parentQuiz.resultTier"
+        class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+        <div class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row items-center gap-5 mb-5">
+            <div class="w-24 h-24 rounded-3xl bg-secondary-light border-2 border-secondary overflow-hidden flex items-end justify-center shrink-0">
+              <img :src="parentQuiz.doctorSummarySpriteUrl" alt="Dr. Escudo" class="w-full h-full object-contain" />
+            </div>
+
+            <div class="text-center sm:text-left flex-1">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl text-white font-black text-xs uppercase tracking-wide mb-2" :style="`background-color: ${parentQuiz.resultTier?.colorBadge}`">
+                <span>🩺 Resultado de la Consulta</span>
+                <span x-text="`(${parentQuiz.totalScore} / ${parentQuiz.maxScore} pts)`"></span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black text-ink leading-tight" x-text="parentQuiz.resultTier?.nivel"></h2>
+            </div>
+          </div>
+
+          <h3 class="font-black text-base text-ink mb-3">📋 Pasos recomendados por el Dr. Escudo:</h3>
+          <ul class="space-y-2.5">
+            <template x-for="(rec, i) in (parentQuiz.resultTier?.recomendaciones || [])" :key="i">
+              <li class="bg-secondary-light/60 border border-secondary/30 rounded-xl p-3.5 text-sm font-bold text-ink flex items-start gap-2.5">
+                <span class="text-secondary font-black">✓</span>
+                <span x-text="rec"></span>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <!-- Panel de Fuentes Oficiales para Padres y Tutores -->
+        <div class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
+          <h3 class="font-black text-base text-ink mb-2">📚 Fuentes oficiales y canales de consulta para familias</h3>
+          <p class="text-xs font-bold text-ink-muted mb-4">
+            Consulta directamente los lineamientos y canales del Programa Ampliado de Inmunizaciones (PAI):
+          </p>
+          <ul class="space-y-2.5 text-sm font-extrabold text-secondary underline">
+            <template x-for="link in (parentQuiz.data?.enlacesOficialesPadres || [])" :key="link.url">
+              <li>
+                <a :href="link.url" target="_blank" rel="noopener" class="flex items-center gap-2 hover:opacity-80">
+                  <span>🔗</span>
+                  <span x-text="link.nombre"></span>
+                </a>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <div class="bg-muted border border-line rounded-2xl p-4 text-xs font-bold text-ink-muted">
+          Nota: Esta consulta es una guía educativa de orientación familiar. No constituye un diagnóstico médico ni registra datos personales.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pb-8">
+          <button @click="startParentRoute()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-surface border-2 border-line text-ink font-black text-sm uppercase cursor-pointer">
+            🔄 Repetir consulta
+          </button>
+          <button @click="startAdventure()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-primary border-primary-dark text-white font-black text-sm uppercase cursor-pointer">
+            🎒 Ver ruta de estudiantes
+          </button>
+        </div>
+      </main>
+
+    </div>
+  </template>
+
+  <!-- ======================================================================
+       OVERLAY OFICIAL DE NOVELA VISUAL (Compartido: Estudiantes y Consulta Padres)
+       ====================================================================== -->
+  <div
+    x-show="vn.isOpen"
+    x-transition.opacity
+    style="display: none;"
+    class="fixed inset-0 z-40 bg-black/65 flex flex-col justify-end">
+
+    <button
+      @click="vn.skipScene()"
+      class="fixed top-4 right-4 z-50 btn-3d px-4 py-2 rounded-2xl bg-surface border-2 border-line text-ink font-black text-xs uppercase tracking-wider hover:bg-muted cursor-pointer shadow-lg">
+      Saltar ⏭
+    </button>
+
+    <!-- Escenario de personajes: 3 personajes en Estudiantes, o Dr. Escudo centrado en Consulta Padres -->
+    <div
+      :class="currentView === 'parentQuiz' ? 'justify-center' : 'justify-between'"
+      class="max-w-3xl w-full mx-auto px-2 sm:px-6 flex items-end gap-1 sm:gap-4 pointer-events-none select-none overflow-hidden">
+
+      <div x-show="currentView !== 'parentQuiz'" class="w-1/3 flex justify-center">
+        <img :src="vn.getSpriteUrl('nina')" alt="Valeria" :class="vn.cast.nina.active ? 'vn-sprite-active' : 'vn-sprite-dimmed'" class="vn-sprite max-h-52 sm:max-h-72 object-contain" />
+      </div>
+
+      <div x-show="currentView !== 'parentQuiz'" class="w-1/3 flex justify-center">
+        <img :src="vn.getSpriteUrl('villano')" alt="Don Papiloma" :class="vn.cast.villano.active ? 'vn-sprite-active' : 'vn-sprite-dimmed'" class="vn-sprite max-h-52 sm:max-h-72 object-contain" />
+      </div>
+
+      <div :class="currentView === 'parentQuiz' ? 'w-1/2 sm:w-1/3' : 'w-1/3'" class="flex justify-center">
+        <img :src="vn.getSpriteUrl('medico')" alt="Dr. Escudo" :class="vn.cast.medico.active ? 'vn-sprite-active' : 'vn-sprite-dimmed'" class="vn-sprite max-h-56 sm:max-h-72 object-contain" />
+      </div>
+    </div>
+
+    <div class="bg-surface border-t-4 border-line px-4 pt-4 pb-6 shadow-2xl relative z-30">
+      <div @click="vn.advance()" class="max-w-3xl mx-auto bg-app border-2 border-line rounded-3xl p-5 sm:p-6 relative cursor-pointer active:scale-[0.99] transition">
+        <div :style="`background-color: ${vn.currentSpeakerMeta.colorEtiqueta}`" class="inline-flex items-center gap-2 px-4 py-1 rounded-xl text-white font-black text-sm uppercase tracking-wide shadow-sm -mt-9 mb-2">
+          <span x-text="vn.currentSpeakerMeta.nombre"></span>
+          <span class="text-[11px] opacity-90 font-bold" x-text="`• ${vn.currentSpeakerMeta.rol}`"></span>
+        </div>
+        <p class="text-base sm:text-lg font-extrabold text-ink min-h-[3.5rem] leading-relaxed" x-text="vn.displayedText"></p>
+        <div class="flex items-center justify-between mt-3 text-xs font-black text-ink-muted">
+          <span x-text="`${vn.lineIndex + 1} / ${vn.activeSceneLines.length}`"></span>
+          <span class="text-primary animate-bounce" x-text="vn.isTyping ? 'Toca para completar ▶' : 'Toca para continuar ▼'"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de aviso -->
+  <div x-show="toastMessage !== ''" x-transition class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-surface px-5 py-3 rounded-2xl font-bold text-sm shadow-lg text-center max-w-xs" style="display: none;" x-text="toastMessage"></div>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO OTOÑAL CÁLIDO (Única fuente de verdad)
+   ========================================================================== */
+:root {
+  /* Fondos crema y arena cálida */
+  --color-bg-app: #F3EACF;
+  --color-surface: #FFFDF7;
+  --color-surface-muted: #EAE0C5;
+
+  /* Verde hoja otoñal (Acciones principales y respuestas correctas) */
+  --color-primary: #3E7B27;
+  --color-primary-dark: #295718;
+  --color-primary-light: #E2F1DB;
+
+  /* Ocre / Canela cálido (Ruta Padres, nodos del mapa y enlaces) */
+  --color-secondary: #CD8640;
+  --color-secondary-dark: #A66526;
+  --color-secondary-light: #F7E8CF;
+
+  /* Dorado arena y Carmesí (Insignias y detalles otoñales) */
+  --color-accent: #DAB880;
+  --color-accent-dark: #A31414;
+
+  /* Estados bloqueados en tono pergamino tostado */
+  --color-locked: #E2D6BA;
+  --color-locked-dark: #C2B291;
+  --color-locked-text: #7D6E52;
+
+  /* Tipografía en borgoña oscuro para máximo contraste cálido */
+  --color-text-main: #50090A;
+  --color-text-muted: #65090C;
+  --color-border: #DAB880;
+
+  /* Estados de retroalimentación pedagógica no punitiva */
+  --color-warning: #CD8640;
+  --color-warning-dark: #A31414;
+  --color-warning-light: #F9ECD6;
+
+  --color-info-soft: #F5E6D3;
+  --color-info-border: #A31414;
+}
+
+/* Modo Oscuro / Alto Contraste Otoñal (Basado en #50090A y #65090C) */
+[data-theme="high-contrast"] {
+  --color-bg-app: #2A0506;
+  --color-surface: #50090A;
+  --color-surface-muted: #65090C;
+
+  --color-primary: #68B844;
+  --color-primary-dark: #3E7B27;
+  --color-primary-light: #1D3B12;
+
+  --color-secondary: #DAB880;
+  --color-secondary-dark: #CD8640;
+  --color-secondary-light: #3D1213;
+
+  --color-accent: #CD8640;
+  --color-accent-dark: #A31414;
+
+  --color-locked: #3D1213;
+  --color-locked-dark: #2A0506;
+  --color-locked-text: #B89F82;
+
+  --color-text-main: #F3EACF;
+  --color-text-muted: #DAB880;
+  --color-border: #8C2A2B;
+
+  --color-warning: #CD8640;
+  --color-warning-dark: #A31414;
+  --color-warning-light: #3D180A;
+
+  --color-info-soft: #3D1213;
+  --color-info-border: #CD8640;
+}
+
+body {
+  background-color: var(--color-bg-app);
+  color: var(--color-text-main);
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   COMPONENTES TÁCTILES ESTILO DUOLINGO
+   ========================================================================== */
+.btn-3d {
+  transition: transform 0.1s ease, filter 0.15s ease;
+  border-bottom-width: 4px;
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+  margin-bottom: 3px;
+}
+
+.mission-node {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border-bottom-width: 6px;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mission-node:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+.mission-node:active:not(:disabled) {
+  transform: translateY(4px) scale(0.98);
+  border-bottom-width: 2px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 2.8s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(62, 123, 39, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(62, 123, 39, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(62, 123, 39, 0); }
+}
+.node-pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+/* ==========================================================================
+   ESCENARIO DE NOVELA VISUAL
+   ========================================================================== */
+.vn-sprite {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.28s ease,
+              opacity 0.28s ease;
+  transform-origin: bottom center;
+}
+
+.vn-sprite-active {
+  transform: scale(1.07) translateY(-6px);
+  filter: brightness(1) drop-shadow(0 8px 16px rgba(80, 9, 10, 0.28));
+  opacity: 1;
+  z-index: 20;
+}
+
+.vn-sprite-dimmed {
+  transform: scale(0.93) translateY(4px);
+  filter: brightness(0.55) sepia(15%);
+  opacity: 0.78;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   FONDO TEXTURIZADO SUTIL PARA EL MAPA DE AVENTURA
+   ========================================================================== */
+.map-canvas-bg {
+  background-color: var(--color-bg-app);
+  background-image:
+    radial-gradient(var(--color-border) 1.5px, transparent 1.5px),
+    radial-gradient(var(--color-surface-muted) 1.5px, var(--color-bg-app) 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}

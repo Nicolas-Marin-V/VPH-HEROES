@@ -1,0 +1,16 @@
+{
+  "misionId": 3,
+  "titulo": "¿Por qué prevenir temprano?",
+  "tipoMecanica": "linea_tiempo",
+  "instruccion": "Ordena esta secuencia del 1 al 4 para entender por qué la prevención temprana funciona mejor:",
+  "pasosOrdenados": [
+    { "id": "P1", "texto": "1. Entre los 9 y 17 años el sistema inmunitario responde con gran fuerza a las vacunas." },
+    { "id": "P2", "texto": "2. Vacunarse antes de una posible exposición permite crear anticuerpos protectores a tiempo." },
+    { "id": "P3", "texto": "3. Si años después ocurre contacto con el VPH, esas defensas ayudan a evitar una infección persistente." },
+    { "id": "P4", "texto": "4. Así se reduce el riesgo de lesiones o cánceres asociados al VPH en la vida adulta." }
+  ],
+  "retroalimentacionFinal": "¡Excelente secuencia! Vacunar temprano aprovecha una mejor respuesta inmunitaria antes de cualquier exposición posible.",
+  "fuente": "https://www.paho.org/es/temas/virus-papiloma-humano-vph",
+  "fechaRevision": "2026-10-15",
+  "estadoRevision": "aprobado"
+}

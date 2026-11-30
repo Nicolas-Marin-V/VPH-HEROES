@@ -1,0 +1,29 @@
+{
+  "ultimaRevision": "2026-10-15",
+  "pasosAccion": [
+    {
+      "icono": "💬",
+      "titulo": "1. Conversa en familia",
+      "descripcion": "Comparte lo que aprendiste con tu mamá, papá, cuidador o un adulto de confianza."
+    },
+    {
+      "icono": "🩺",
+      "titulo": "2. Consulta con el equipo de salud",
+      "descripcion": "Resuelve tus dudas individuales en tu punto de atención o pregunta por el esquema vigente del Programa Ampliado de Inmunizaciones (PAI)."
+    }
+  ],
+  "enlacesOficiales": [
+    {
+      "nombre": "Ministerio de Salud y Protección Social - Vacunación VPH (Colombia)",
+      "url": "https://www.minsalud.gov.co"
+    },
+    {
+      "nombre": "Organización Panamericana de la Salud (OPS) - VPH",
+      "url": "https://www.paho.org/es/temas/virus-papiloma-humano-vph"
+    },
+    {
+      "nombre": "Organización Mundial de la Salud (OMS) - Datos sobre el VPH",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
+    }
+  ]
+}

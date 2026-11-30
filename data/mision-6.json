@@ -1,0 +1,65 @@
+{
+  "misionId": 6,
+  "titulo": "Detectives de mitos y tabúes",
+  "tipoMecanica": "clasificar",
+  "cantidadPorPartida": 4,
+  "categorias": [
+    { "id": "REALIDAD", "label": "🔎 Realidad verificada" },
+    { "id": "MITO", "label": "🚫 Mito" },
+    { "id": "NO_SEGURO", "label": "🤔 No estoy seguro/a" }
+  ],
+  "bancoPreguntas": [
+    {
+      "id": 601,
+      "pregunta": "«La vacuna contra el VPH causa infertilidad en niñas o niños».",
+      "respuestaCorrecta": "MITO",
+      "retroalimentacion": {
+        "correcta": "¡Bien detectado! Es un mito. La evidencia científica revisada por la OMS demuestra que la vacuna NO causa infertilidad.",
+        "incorrecta": "Es un mito muy difundido: millones de dosis evaluadas por la OMS confirman que no afecta la fertilidad.",
+        "noSeguro": "¡Haces bien en verificarlo! Es un mito: la OMS ha confirmado que no existe relación entre la vacuna y la infertilidad."
+      },
+      "fuente": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 602,
+      "pregunta": "«Aplicarse la vacuna contra el VPH adelanta o promueve el inicio de la vida sexual».",
+      "respuestaCorrecta": "MITO",
+      "retroalimentacion": {
+        "correcta": "¡Exacto! Es un mito. Los estudios demuestran que vacunarse no cambia la conducta sexual; es simplemente una medida de salud preventiva.",
+        "incorrecta": "Mito: vacunarse contra el VPH es como vacunarse contra cualquier otra enfermedad, no promueve el inicio de la vida sexual.",
+        "noSeguro": "Es un mito: la evidencia demuestra que la vacunación no influye en el inicio de la vida sexual."
+      },
+      "fuente": "https://www.paho.org/es/temas/virus-papiloma-humano-vph",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 603,
+      "pregunta": "«Tanto niños como niñas pueden beneficiarse de la vacunación contra el VPH».",
+      "respuestaCorrecta": "REALIDAD",
+      "retroalimentacion": {
+        "correcta": "¡Totalmente cierto! Proteger tanto a hombres como a mujeres reduce la circulación del virus y previene enfermedades en ambos.",
+        "incorrecta": "En realidad es verdadero: el VPH afecta a ambos sexos y la vacunación beneficia tanto a niñas como a niños.",
+        "noSeguro": "¡Es una realidad! Tanto mujeres como hombres pueden contraer VPH y beneficiarse de la prevención."
+      },
+      "fuente": "https://www.minsalud.gov.co",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 604,
+      "pregunta": "«La vacuna contra el VPH ha pasado por estrictos estudios de seguridad antes de usarse».",
+      "respuestaCorrecta": "REALIDAD",
+      "retroalimentacion": {
+        "correcta": "¡Correcto! Es una de las vacunas más estudiadas y vigiladas en todo el mundo por organismos como la OMS y la OPS.",
+        "incorrecta": "Es una realidad: cuenta con décadas de seguimiento científico que respaldan su seguridad.",
+        "noSeguro": "Es una realidad: su seguridad está respaldada por amplios estudios internacionales."
+      },
+      "fuente": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    }
+  ]
+}

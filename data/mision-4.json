@@ -1,0 +1,16 @@
+{
+  "misionId": 4,
+  "titulo": "Vacunarse sin miedo",
+  "tipoMecanica": "linea_tiempo",
+  "instruccion": "Ordena los 4 momentos de una visita tranquila al punto de vacunación:",
+  "pasosOrdenados": [
+    { "id": "V1", "texto": "1. Conversar con un adulto de confianza y acudir al centro de salud o jornada del PAI." },
+    { "id": "V2", "texto": "2. Hacerle al personal de enfermería todas las preguntas que tengas (sentir nervios es normal)." },
+    { "id": "V3", "texto": "3. Recibir la aplicación rápida en el brazo relajado y registrar la fecha en el carné." },
+    { "id": "V4", "texto": "4. Permanecer unos minutos en observación tranquila antes de volver a tus actividades." }
+  ],
+  "retroalimentacionFinal": "¡Así de simple! Hacer preguntas al equipo de salud es tu derecho y ayuda a sentirte seguro/a.",
+  "fuente": "https://www.minsalud.gov.co",
+  "fechaRevision": "2026-10-15",
+  "estadoRevision": "aprobado"
+}

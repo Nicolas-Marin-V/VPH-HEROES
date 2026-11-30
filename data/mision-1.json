@@ -1,0 +1,101 @@
+{
+  "misionId": 1,
+  "titulo": "Conozcamos el VPH",
+  "tipoMecanica": "opcion_multiple",
+  "cantidadPorPartida": 3,
+  "bancoPreguntas": [
+    {
+      "id": 101,
+      "pregunta": "¿Qué es exactamente el Virus del Papiloma Humano (VPH)?",
+      "opciones": [
+        { "id": "A", "texto": "Un grupo de virus muy comunes que afectan piel y mucosas" },
+        { "id": "B", "texto": "Una bacteria que se contagia por el agua" },
+        { "id": "C", "texto": "Una alergia hereditaria" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "A",
+      "retroalimentacion": {
+        "correcta": "¡Muy bien! El VPH es un grupo de más de 200 virus relacionados muy frecuentes en todo el mundo.",
+        "incorrecta": "En realidad, el VPH es un grupo de virus muy comunes que afectan la piel o las mucosas, no una bacteria ni una alergia.",
+        "noSeguro": "¡No pasa nada por dudar! El VPH es un grupo de virus muy frecuentes. Conocerlo es el primer paso para cuidarte."
+      },
+      "fuente": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 102,
+      "pregunta": "¿El VPH afecta únicamente a las mujeres?",
+      "opciones": [
+        { "id": "A", "texto": "Sí, solo las mujeres pueden tenerlo" },
+        { "id": "B", "texto": "No, puede afectar tanto a mujeres como a hombres" },
+        { "id": "C", "texto": "Solo afecta a personas mayores de 50 años" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "B",
+      "retroalimentacion": {
+        "correcta": "¡Exacto! El VPH puede afectar a mujeres y a hombres por igual, por eso la información y la prevención son para todos.",
+        "incorrecta": "Mito frecuente: tanto mujeres como hombres pueden adquirir y transmitir el VPH.",
+        "noSeguro": "¡Buena pregunta! El VPH puede afectar tanto a mujeres como a hombres, sin distinción."
+      },
+      "fuente": "https://www.paho.org/es/temas/virus-papiloma-humano-vph",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 103,
+      "pregunta": "Cuando una persona adquiere VPH, ¿siempre presenta síntomas visibles?",
+      "opciones": [
+        { "id": "A", "texto": "Sí, siempre produce fiebre alta el primer día" },
+        { "id": "B", "texto": "No, la mayoría de las infecciones no producen síntomas" },
+        { "id": "C", "texto": "Siempre cambia el color de las uñas" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "B",
+      "retroalimentacion": {
+        "correcta": "¡Así es! La gran mayoría de las infecciones por VPH no causan síntomas y el propio sistema inmunitario suele eliminarlas.",
+        "incorrecta": "De hecho, casi siempre pasa desapercibido: la mayoría de las infecciones no producen síntomas.",
+        "noSeguro": "¡Es súper normal no saberlo! La mayoría de las veces el VPH no da síntomas y el cuerpo lo elimina por sí solo."
+      },
+      "fuente": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 104,
+      "pregunta": "Tener o haber tenido VPH significa que una persona...",
+      "opciones": [
+        { "id": "A", "texto": "Tuvo mala higiene personal" },
+        { "id": "B", "texto": "Experimentó algo muy frecuente que no es motivo de culpa ni vergüenza" },
+        { "id": "C", "texto": "Nunca podrá llevar una vida normal" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "B",
+      "retroalimentacion": {
+        "correcta": "¡Correcto! El VPH es tan común que la mayoría de las personas lo tendrá en algún momento. Nunca es motivo de culpa ni juicio.",
+        "incorrecta": "El VPH no tiene relación con la higiene ni debe ser motivo de vergüenza; es una infección muy frecuente.",
+        "noSeguro": "Quédate con esta idea clave: el VPH es muy común y tenerlo jamás es motivo de culpa o vergüenza."
+      },
+      "fuente": "https://www.minsalud.gov.co",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 199,
+      "pregunta": "[BORRADOR SIN APROBAR] Pregunta en revisión clínica",
+      "opciones": [
+        { "id": "A", "texto": "Opción A" },
+        { "id": "B", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "A",
+      "retroalimentacion": {
+        "correcta": "Ok",
+        "incorrecta": "No",
+        "noSeguro": "Duda"
+      },
+      "fuente": "https://www.minsalud.gov.co",
+      "fechaRevision": "2026-11-14",
+      "estadoRevision": "pendiente"
+    }
+  ]
+}

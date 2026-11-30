@@ -1,0 +1,65 @@
+{
+  "misionId": 2,
+  "titulo": "El poder de prevenir",
+  "tipoMecanica": "clasificar",
+  "cantidadPorPartida": 4,
+  "categorias": [
+    { "id": "HACE", "label": "✅ Lo que SÍ hace la vacuna" },
+    { "id": "NO_HACE", "label": "🚫 Lo que NO hace la vacuna" },
+    { "id": "NO_SEGURO", "label": "🤔 No estoy seguro/a" }
+  ],
+  "bancoPreguntas": [
+    {
+      "id": 201,
+      "pregunta": "Ayuda al cuerpo a crear defensas antes de entrar en contacto con los tipos de VPH incluidos en la vacuna.",
+      "respuestaCorrecta": "HACE",
+      "retroalimentacion": {
+        "correcta": "¡Exacto! La vacuna es preventiva: prepara tus defensas antes de una posible exposición.",
+        "incorrecta": "En realidad, esto SÍ lo hace la vacuna: entrena al sistema inmunitario de forma preventiva.",
+        "noSeguro": "¡Buena duda! La vacuna sí ayuda a crear defensas antes de tener contacto con el virus."
+      },
+      "fuente": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 202,
+      "pregunta": "Cura o elimina una infección por VPH que ya existía antes de vacunarse.",
+      "respuestaCorrecta": "NO_HACE",
+      "retroalimentacion": {
+        "correcta": "¡Muy bien! La vacuna previene nuevas infecciones, pero no trata ni cura una infección ya existente.",
+        "incorrecta": "Dato clave: la vacuna es preventiva, no es un medicamento para curar una infección previa.",
+        "noSeguro": "¡Es importante aclararlo! La vacuna no cura infecciones previas; por eso es mejor aplicarla de forma preventiva."
+      },
+      "fuente": "https://www.paho.org/es/temas/virus-papiloma-humano-vph",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 203,
+      "pregunta": "Reduce el riesgo de desarrollar cánceres relacionados con el VPH en el futuro.",
+      "respuestaCorrecta": "HACE",
+      "retroalimentacion": {
+        "correcta": "¡Correcto! Al prevenir las infecciones por los tipos de alto riesgo, protege frente a varios tipos de cáncer.",
+        "incorrecta": "Esto SÍ lo hace: su objetivo principal en salud pública es prevenir cánceres asociados al VPH.",
+        "noSeguro": "Sí lo hace: al evitar la infección persistente por tipos de alto riesgo, previene futuros cánceres."
+      },
+      "fuente": "https://www.minsalud.gov.co",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 204,
+      "pregunta": "Protege contra todas las demás infecciones de transmisión sexual (como VIH o sífilis).",
+      "respuestaCorrecta": "NO_HACE",
+      "retroalimentacion": {
+        "correcta": "¡Exacto! La vacuna contra el VPH protege específicamente contra los tipos de VPH incluidos en ella, no contra otras infecciones.",
+        "incorrecta": "Ojo: esta vacuna es específica para el VPH y no protege frente a otras infecciones.",
+        "noSeguro": "¡Buena pregunta! No protege contra otras infecciones; actúa únicamente frente al VPH."
+      },
+      "fuente": "https://www.paho.org/es/temas/virus-papiloma-humano-vph",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    }
+  ]
+}

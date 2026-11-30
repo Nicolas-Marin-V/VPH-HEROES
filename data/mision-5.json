@@ -1,0 +1,68 @@
+{
+  "misionId": 5,
+  "titulo": "Conversaciones que protegen",
+  "tipoMecanica": "dialogo",
+  "cantidadPorPartida": 3,
+  "bancoPreguntas": [
+    {
+      "id": 501,
+      "personaje": "Tu mamá o cuidador/a",
+      "pregunta": "«Vi un mensaje en redes que decía cosas raras sobre la vacuna del VPH y me quedé preocupada...»",
+      "opciones": [
+        { "id": "A", "texto": "«Entiendo tu duda. ¿Qué tal si revisamos juntos la información de Minsalud o preguntamos en el centro de salud?»" },
+        { "id": "B", "texto": "«Eso es mentira, no sabes nada de internet.»" },
+        { "id": "C", "texto": "«No quiero hablar nunca de temas de salud.»" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "A",
+      "retroalimentacion": {
+        "correcta": "¡Gran respuesta! Escuchar sin discutir y buscar juntos una fuente oficial fortalece la confianza en familia.",
+        "incorrecta": "Cuando alguien tiene miedo por desinformación, escuchar con respeto y consultar fuentes oficiales funciona mejor que discutir.",
+        "noSeguro": "¡Buena reflexión! La clave en familia es validar la duda sin juzgar y revisar juntos una fuente oficial."
+      },
+      "fuente": "https://www.paho.org/es/temas/virus-papiloma-humano-vph",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 502,
+      "personaje": "Un compañero del colegio",
+      "pregunta": "«Dicen que si alguien pregunta por el VPH es porque ya tiene una vida sexual activa.»",
+      "opciones": [
+        { "id": "A", "texto": "«Informarse sobre salud es cuidarse desde joven; la vacuna es preventiva antes de cualquier exposición.»" },
+        { "id": "B", "texto": "«Tienes razón, mejor no preguntar nada.»" },
+        { "id": "C", "texto": "«Eso solo le importa a los adultos.»" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "A",
+      "retroalimentacion": {
+        "correcta": "¡Exacto! Informarse y vacunarse son actos de autocuidado preventivo, no señales ni pruebas de actividad sexual.",
+        "incorrecta": "Recuerda: preguntar por prevención es cuidar la salud, no tiene relación con juzgar la vida privada de nadie.",
+        "noSeguro": "Quédate con esto: cuidarse e informarse a tiempo es prevención, nunca motivo de prejuicio."
+      },
+      "fuente": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    },
+    {
+      "id": 503,
+      "personaje": "Una amiga con dudas",
+      "pregunta": "«Me da pena hacerle preguntas a la enfermera cuando vaya a vacunarme.»",
+      "opciones": [
+        { "id": "A", "texto": "«Es totalmente normal sentir pena, incluso puedes llevar tus preguntas anotadas en el celular o en un papel.»" },
+        { "id": "B", "texto": "«No preguntes nada y sal rápido.»" },
+        { "id": "C", "texto": "«Mejor busca respuestas en comentarios de TikTok.»" },
+        { "id": "D", "texto": "No estoy seguro/a" }
+      ],
+      "respuestaCorrecta": "A",
+      "retroalimentacion": {
+        "correcta": "¡Excelente consejo! Anotar las dudas antes de la cita ayuda mucho a conversar con tranquilidad con el equipo de salud.",
+        "incorrecta": "El personal de salud está para orientarte con respeto; anotar las preguntas antes ayuda a vencer la timidez.",
+        "noSeguro": "¡Es súper válido sentir timidez! Llevar las preguntas escritas es un truco muy práctico."
+      },
+      "fuente": "https://www.minsalud.gov.co",
+      "fechaRevision": "2026-10-15",
+      "estadoRevision": "aprobado"
+    }
+  ]
+}
