@@ -1,21 +1,42 @@
 {
-  "ultimaRevision": "2026-10-15",
-  "pasosAccion": [
-    {
-      "icono": "💬",
-      "titulo": "1. Conversa en familia",
-      "descripcion": "Comparte lo que aprendiste con tu mamá, papá, cuidador o un adulto de confianza."
-    },
-    {
-      "icono": "🩺",
-      "titulo": "2. Consulta con el equipo de salud",
-      "descripcion": "Resuelve tus dudas individuales en tu punto de atención o pregunta por el esquema vigente del Programa Ampliado de Inmunizaciones (PAI)."
-    }
-  ],
+  "guiaVacunacionNinos": {
+    "titulo": "¿Cómo ir a vacunarte paso a paso?",
+    "subtitulo": "Sigue esta guía rápida junto a tu mamá, papá o adulto responsable:",
+    "pasos": [
+      {
+        "numero": 1,
+        "titulo": "Habla con tu adulto de confianza",
+        "detalle": "Cuéntale que completaste VPHéroes y pídele revisar juntos tu carné de vacunación para ver si ya tienes la dosis contra el VPH."
+      },
+      {
+        "numero": 2,
+        "titulo": "Ubiquen el punto de vacunación más cercano",
+        "detalle": "En Colombia la vacuna es gratuita para niñas y niños de 9 a 17 años en cualquier punto del Programa Ampliado de Inmunizaciones (PAI) o en tu IPS/EPS, sin importar tu afiliación."
+      },
+      {
+        "numero": 3,
+        "titulo": "Prepara tus documentos y ropa cómoda",
+        "detalle": "Lleva tu documento de identidad (Tarjeta de Identidad) y tu carné de vacunas. Usa una camiseta de manga corta o suelta para descubrir el brazo fácilmente."
+      },
+      {
+        "numero": 4,
+        "titulo": "Pregunta sin miedo y descansa un momento",
+        "detalle": "En el consultorio puedes hacer todas las preguntas que quieras al personal de enfermería. Después del pinchazo rápido, quédate unos minutos sentado/a y listo: ¡escudo activado!"
+      }
+    ]
+  },
   "enlacesOficiales": [
     {
-      "nombre": "Ministerio de Salud y Protección Social - Vacunación VPH (Colombia)",
-      "url": "https://vacunacion.minsalud.gov.co/vacunacion-vph"
+      "nombre": "Organización Mundial de la Salud (OMS) - Vacunas contra el VPH",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
+    },
+    {
+      "nombre": "Organización Panamericana de la Salud (OPS) - Virus del Papiloma Humano",
+      "url": "https://www.paho.org/es/temas/virus-papiloma-humano-vph"
+    },
+    {
+      "nombre": "Ministerio de Salud y Protección Social - Programa Ampliado de Inmunizaciones (PAI)",
+      "url": "https://www.minsalud.gov.co"
     }
   ]
 }

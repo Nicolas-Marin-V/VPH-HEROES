@@ -62,7 +62,7 @@
 <body x-data="vpHeroesApp()" :data-theme="highContrast ? 'high-contrast' : 'default'" class="min-h-screen flex flex-col select-none">
 
   <!-- ======================================================================
-       PANTALLA 1: SELECTOR DE PERFIL (Estudiante vs Madre / Padre / Tutor)
+       PANTALLA 1: SELECTOR DE PERFIL + CRÉDITOS
        ====================================================================== -->
   <template x-if="currentView === 'welcome'">
     <main class="flex-1 flex flex-col items-center justify-center p-6 max-w-xl mx-auto text-center">
@@ -87,7 +87,6 @@
 
       <!-- Tarjetas de Selección de Perfil -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-8">
-        <!-- Opción 1: Niño / Adolescente -->
         <button
           @click="startAdventure()"
           class="btn-3d bg-surface border-2 border-primary rounded-3xl p-6 text-left flex flex-col items-center text-center hover:bg-primary-light/30 transition cursor-pointer group">
@@ -101,7 +100,6 @@
           </p>
         </button>
 
-        <!-- Opción 2: Padre / Madre / Tutor -->
         <button
           @click="startParentRoute()"
           class="btn-3d bg-surface border-2 border-secondary rounded-3xl p-6 text-left flex flex-col items-center text-center hover:bg-secondary-light/30 transition cursor-pointer group">
@@ -123,6 +121,54 @@
           Esta herramienta es <strong>100% educativa y anónima</strong>. No solicita ni almacena datos personales, y sus resultados no reemplazan una consulta médica ni certifican estado de vacunación.
         </p>
       </div>
+
+      <!-- Botón de Créditos -->
+      <div class="mt-6">
+        <button
+          @click="openCredits()"
+          class="px-4 py-2 rounded-xl bg-surface/80 border-2 border-line text-ink-muted hover:text-ink hover:bg-surface font-extrabold text-xs uppercase tracking-wider cursor-pointer transition">
+          ℹ️ Créditos del proyecto
+        </button>
+      </div>
+
+      <!-- Modal de Créditos con Placeholders Evidentes -->
+      <div
+        x-show="creditsOpen"
+        x-transition.opacity
+        style="display: none;"
+        @click.self="creditsOpen = false"
+        class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-surface border-4 border-line rounded-3xl max-w-md w-full p-6 text-left shadow-2xl relative">
+          <div class="flex items-center justify-between border-b-2 border-line pb-3 mb-4">
+            <h2 class="text-xl font-black text-ink">Créditos — VPHéroes</h2>
+            <button
+              @click="creditsOpen = false"
+              class="w-8 h-8 rounded-xl bg-muted border border-line text-ink font-black text-sm cursor-pointer">
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-app border-2 border-dashed border-secondary rounded-2xl p-4">
+              <p class="text-xs font-black uppercase tracking-wider text-secondary mb-1">💡 Idea Original y Contenido</p>
+              <p class="text-base font-black text-ink">Laura Estefania Cárdenas Rojas</p>
+              <p class="text-xs font-bold text-ink-muted mt-0.5">Estudiante de Enfermeria</p>
+            </div>
+
+            <div class="bg-app border-2 border-dashed border-primary rounded-2xl p-4">
+              <p class="text-xs font-black uppercase tracking-wider text-primary mb-1">💻 Programación y Desarrollo Web</p>
+              <p class="text-base font-black text-ink">Nicolas Alexander Marin Valencia</p>
+              <p class="text-xs font-bold text-ink-muted mt-0.5">Estudiante de Ingenieria de sistemas y la programación</p>
+            </div>
+          </div>
+
+          <button
+            @click="creditsOpen = false"
+            class="btn-3d w-full mt-5 py-3 rounded-2xl bg-primary border-primary-dark text-white font-black text-sm uppercase tracking-wider cursor-pointer">
+            Cerrar
+          </button>
+        </div>
+      </div>
     </main>
   </template>
 
@@ -130,7 +176,7 @@
        PANTALLA 2: RUTA DE MISIONES (Estudiantes)
        ====================================================================== -->
   <template x-if="currentView === 'map'">
-	<div class="flex-1 flex flex-col map-canvas-bg">
+    <div class="flex-1 flex flex-col map-canvas-bg">
       <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b-2 border-line px-3 sm:px-4 py-3">
         <div class="max-w-2xl mx-auto flex items-center gap-1.5 sm:gap-2.5">
 
@@ -159,9 +205,7 @@
         </div>
       </header>
 
-<main class="flex-1 max-w-md w-full mx-auto px-4 py-8 flex flex-col items-center relative overflow-hidden">
-
-        <!-- Tarjeta superior de misión actual -->
+      <main class="flex-1 max-w-md w-full mx-auto px-4 py-8 flex flex-col items-center relative overflow-hidden">
         <div class="w-full bg-primary text-white rounded-2xl p-4 mb-10 border-b-4 border-primary-dark flex items-center justify-between shadow-sm relative z-10">
           <div>
             <p class="text-xs font-extrabold uppercase opacity-90" x-text="`Misión ${activeMission.id} de 6`"></p>
@@ -172,8 +216,29 @@
           </button>
         </div>
 
+        <div class="relative flex flex-col items-center gap-7 w-full pb-12">
+          <!-- Sendero curvo punteado -->
+          <svg
+            class="absolute inset-0 w-full h-full pointer-events-none z-0"
+            viewBox="0 0 320 760"
+            preserveAspectRatio="none"
+            aria-hidden="true">
+            <path
+              d="M 160 35
+                 C 220 85, 240 135, 208 165
+                 C 185 195, 245 245, 232 290
+                 C 215 340, 185 375, 184 415
+                 C 182 465, 105 495, 112 540
+                 C 118 585, 136 620, 136 660
+                 L 160 725"
+              fill="none"
+              stroke="var(--color-border)"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-dasharray="14 14"
+              opacity="0.75" />
+          </svg>
 
-          <!-- Nodos de las 6 misiones -->
           <template x-for="(mission, index) in missions" :key="mission.id">
             <div class="relative z-10 flex flex-col items-center transition-transform" :style="`transform: translateX(${getZigzagOffset(index)}px)`">
               <div x-show="isNextMission(mission.id)" class="mb-2 px-3 py-1 rounded-xl bg-surface border-2 border-line text-primary font-black text-xs uppercase tracking-wider shadow-sm animate-bounce">
@@ -196,7 +261,6 @@
             </div>
           </template>
 
-          <!-- Hito final -->
           <div class="relative z-10 mt-4 flex flex-col items-center">
             <button
               @click="openNextStep()"
@@ -249,7 +313,7 @@
   </template>
 
   <!-- ======================================================================
-       PANTALLA 4: MI SIGUIENTE PASO (Estudiantes)
+       PANTALLA 4: MI SIGUIENTE PASO + GUÍA DE VACUNACIÓN (Estudiantes)
        ====================================================================== -->
   <template x-if="currentView === 'nextStep'">
     <section class="flex-1 max-w-xl w-full mx-auto p-6 flex flex-col">
@@ -258,25 +322,37 @@
         <button @click="currentView = 'map'" class="px-3 py-1.5 rounded-xl bg-surface border-2 border-line font-extrabold text-sm hover:bg-muted cursor-pointer">✕ Mapa</button>
       </div>
 
-      <p class="text-ink-muted font-bold mb-6">Ahora que conoces lo esencial sobre el VPH y la prevención, estos son pasos reales que puedes dar:</p>
+      <p class="text-ink-muted font-bold mb-6">Ahora que conoces lo esencial sobre el VPH y la prevención, aquí tienes la guía práctica para dar el siguiente paso real:</p>
 
-      <div class="space-y-4 mb-8">
-        <div class="bg-surface border-2 border-line rounded-2xl p-4">
-          <h3 class="font-black text-base mb-1">💬 1. Conversa en familia</h3>
-          <p class="text-sm text-ink-muted">Comparte lo que aprendiste con tu mamá, papá o un adulto de confianza.</p>
+      <!-- Guía paso a paso para ir a vacunarse -->
+      <div x-show="officialResources?.guiaVacunacionNinos" class="bg-surface border-2 border-primary/50 rounded-3xl p-6 text-left mb-6 shadow-xs">
+        <div class="flex items-center gap-2.5 mb-1">
+          <span class="text-2xl">💉</span>
+          <h3 class="font-black text-lg text-ink" x-text="officialResources?.guiaVacunacionNinos?.titulo"></h3>
         </div>
-        <div class="bg-surface border-2 border-line rounded-2xl p-4">
-          <h3 class="font-black text-base mb-1">🩺 2. Consulta con el equipo de salud</h3>
-          <p class="text-sm text-ink-muted">Resuelve tus dudas individuales en tu punto de atención o consulta por el Programa Ampliado de Inmunizaciones (PAI).</p>
+        <p class="text-xs font-bold text-ink-muted mb-4" x-text="officialResources?.guiaVacunacionNinos?.subtitulo"></p>
+
+        <div class="space-y-3">
+          <template x-for="paso in (officialResources?.guiaVacunacionNinos?.pasos || [])" :key="paso.numero">
+            <div class="bg-app border border-line rounded-2xl p-4 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-full bg-primary text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5" x-text="paso.numero"></div>
+              <div>
+                <h4 class="font-black text-sm text-ink mb-0.5" x-text="paso.titulo"></h4>
+                <p class="text-xs sm:text-sm font-bold text-ink-muted leading-relaxed" x-text="paso.detalle"></p>
+              </div>
+            </div>
+          </template>
         </div>
-        <div class="bg-surface border-2 border-line rounded-2xl p-4">
-          <h3 class="font-black text-base mb-2">🔗 3. Fuentes oficiales verificadas</h3>
-          <ul class="text-sm font-bold text-secondary space-y-1.5 underline">
-            <template x-for="link in (officialResources?.enlacesOficiales || [])" :key="link.url">
-              <li><a :href="link.url" target="_blank" rel="noopener" x-text="link.nombre"></a></li>
-            </template>
-          </ul>
-        </div>
+      </div>
+
+      <!-- Fuentes oficiales verificadas -->
+      <div class="bg-surface border-2 border-line rounded-3xl p-6 mb-8">
+        <h3 class="font-black text-base mb-2">🔗 Fuentes oficiales verificadas</h3>
+        <ul class="text-sm font-bold text-secondary space-y-1.5 underline">
+          <template x-for="link in (officialResources?.enlacesOficiales || [])" :key="link.url">
+            <li><a :href="link.url" target="_blank" rel="noopener" x-text="link.nombre"></a></li>
+          </template>
+        </ul>
       </div>
     </section>
   </template>
@@ -486,13 +562,12 @@
     </div>
   </template>
 
-<!-- ======================================================================
+  <!-- ======================================================================
        PANTALLA 6: RUTA MADRES, PADRES Y TUTORES (Con Motor VN Oficial)
        ====================================================================== -->
   <template x-if="currentView === 'parentQuiz'">
     <div class="flex-1 flex flex-col bg-app">
 
-      <!-- Barra superior de la consulta -->
       <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b-2 border-line px-4 py-3">
         <div class="max-w-2xl mx-auto flex items-center gap-3">
           <button @click="currentView = 'welcome'" title="Volver al inicio" class="px-3 py-1.5 rounded-xl border-2 border-line text-ink font-extrabold text-xs hover:bg-muted cursor-pointer">
@@ -515,7 +590,7 @@
         </div>
       </header>
 
-      <!-- FASE A: LAS 10 PREGUNTAS -->
+      <!-- FASE A: LAS 5 PREGUNTAS -->
       <main
         x-show="!parentQuiz.isFinished && parentQuiz.currentQuestion"
         class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col justify-between">
@@ -543,7 +618,6 @@
           </div>
         </div>
 
-        <!-- Navegación Anterior / Siguiente -->
         <div class="flex gap-3 pt-2 pb-6">
           <button
             x-show="parentQuiz.currentIndex > 0"
@@ -595,7 +669,6 @@
           </ul>
         </div>
 
-        <!-- Panel de Fuentes Oficiales para Padres y Tutores -->
         <div class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
           <h3 class="font-black text-base text-ink mb-2">📚 Fuentes oficiales y canales de consulta para familias</h3>
           <p class="text-xs font-bold text-ink-muted mb-4">
@@ -645,7 +718,6 @@
       Saltar ⏭
     </button>
 
-    <!-- Escenario de personajes: 3 personajes en Estudiantes, o Dr. Escudo centrado en Consulta Padres -->
     <div
       :class="currentView === 'parentQuiz' ? 'justify-center' : 'justify-between'"
       class="max-w-3xl w-full mx-auto px-2 sm:px-6 flex items-end gap-1 sm:gap-4 pointer-events-none select-none overflow-hidden">

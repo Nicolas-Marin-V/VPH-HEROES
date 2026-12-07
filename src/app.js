@@ -12,6 +12,7 @@ window.Alpine = Alpine;
 window.vpHeroesApp = function () {
   return {
     currentView: 'welcome',
+    creditsOpen: false,
     highContrast: false,
     fontScale: 100,
     soundMuted: false,
@@ -63,6 +64,11 @@ window.vpHeroesApp = function () {
       if (!this.soundMuted) SoundFX.click();
     },
 
+	openCredits() {
+      SoundFX.click();
+      this.creditsOpen = true;
+    },
+
     playFeedbackSound(status) {
       if (status === 'correct') SoundFX.correct();
       else SoundFX.learn();
@@ -108,14 +114,12 @@ window.vpHeroesApp = function () {
       return pattern[index % pattern.length];
     },
 
-    // Ruta 1: Estudiantes
     startAdventure() {
       SoundFX.click();
       this.currentView = 'map';
       this.vn.playScene('prologo');
     },
 
-    // Ruta 2: Madres, Padres o Tutores usando el motor VN oficial
     startParentRoute() {
       SoundFX.click();
       this.parentQuiz.reset();
@@ -148,7 +152,6 @@ window.vpHeroesApp = function () {
           this.parentQuiz.currentIndex++;
         });
       } else {
-        // En la última pregunta encadenamos la reacción y luego el diálogo final de diagnóstico
         const finalDialogue = this.parentQuiz.resultTier?.dialogoFinal || [];
         this.vn.playDynamicLines([...reactionLine, ...finalDialogue], () => {
           SoundFX.badge();
