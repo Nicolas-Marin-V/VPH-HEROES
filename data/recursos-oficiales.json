@@ -15,15 +15,7 @@
   "enlacesOficiales": [
     {
       "nombre": "Ministerio de Salud y Protección Social - Vacunación VPH (Colombia)",
-      "url": "https://www.minsalud.gov.co"
-    },
-    {
-      "nombre": "Organización Panamericana de la Salud (OPS) - VPH",
-      "url": "https://www.paho.org/es/temas/virus-papiloma-humano-vph"
-    },
-    {
-      "nombre": "Organización Mundial de la Salud (OMS) - Datos sobre el VPH",
-      "url": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
+      "url": "https://vacunacion.minsalud.gov.co/vacunacion-vph"
     }
   ]
 }

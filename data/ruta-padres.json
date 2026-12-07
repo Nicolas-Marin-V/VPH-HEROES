@@ -309,15 +309,7 @@
   "enlacesOficialesPadres": [
     {
       "nombre": "Ministerio de Salud y Protección Social - Lineamientos Vacunación VPH",
-      "url": "https://www.minsalud.gov.co"
-    },
-    {
-      "nombre": "Organización Panamericana de la Salud (OPS) - Preguntas frecuentes para padres",
-      "url": "https://www.paho.org/es/temas/virus-papiloma-humano-vph"
-    },
-    {
-      "nombre": "Organización Mundial de la Salud (OMS) - Seguridad de las vacunas contra el VPH",
-      "url": "https://www.who.int/es/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
+      "url": "https://vacunacion.minsalud.gov.co/vacunacion-vph"
     }
   ]
 }
